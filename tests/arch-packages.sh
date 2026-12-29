@@ -39,7 +39,7 @@ CONF
 printf 'Server = file://%s/repo\n' "$PWD" >> pacman.conf
 mkdir -p cache repo
 tx=(pacman --config "$PWD/pacman.conf" --root "$PWD/root" --cachedir "$PWD/cache" --noconfirm)
-packages=(lunar-solar lunar-media lunar-gui lunar-playback solar solar-record lunar-text lunar-ocr-data)
+packages=(lunisolar lunar-media lunar-gui lunar-playback solar solar-record lunar-text lunar-ocr-data)
 for name in "${packages[@]}"; do
     if "${tx[@]}" -Q "$name" >/dev/null 2>&1; then
         echo "Already installed: $name. Run this test before installing Lunar." >&2
@@ -84,7 +84,7 @@ match_stage
 "${tx[@]}" -R lunar-playback lunar-gui lunar-media
 "$prefix/bin/solar" --help | grep 'Solar'
 test -x "$prefix/bin/solar-capture"
-"${tx[@]}" -R solar-record solar lunar-text lunar-solar
+"${tx[@]}" -R solar-record solar lunar-text lunisolar
 cmp "$expected"/share/lunar-text/models/lunar.traineddata "$model"
 test ! -e "$launcher"
 "${tx[@]}" -R lunar-ocr-data

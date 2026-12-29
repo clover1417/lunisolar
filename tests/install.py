@@ -7,16 +7,16 @@ import subprocess as sp
 import sys
 import tempfile
 
-launcher = Path(sys.argv[1] if len(sys.argv) > 1 else "build/bin/lunar-solar").resolve(strict=True)
+launcher = Path(sys.argv[1] if len(sys.argv) > 1 else "build/bin/lunisolar").resolve(strict=True)
 PARTS = {"lunar": ["lunar-gui"], "solar": ["solar-capture", "solar-record"]}
 
 
 def install(root, apps):
     folder = root / "bin"
     folder.mkdir(parents=True)
-    shutil.copy2(launcher, folder / "lunar-solar")
+    shutil.copy2(launcher, folder / "lunisolar")
     for app in apps:
-        (folder / app).symlink_to("lunar-solar")
+        (folder / app).symlink_to("lunisolar")
         for part in PARTS[app]:
             stub = folder / part
             stub.write_text(f'#!/bin/sh\necho {part} "$@"\n')

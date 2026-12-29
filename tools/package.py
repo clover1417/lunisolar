@@ -13,7 +13,7 @@ import tomllib
 
 from sources import ROOT, SITE, VERSION
 
-APP = "lunar-solar"
+APP = "lunisolar"
 LICENSE = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"].get("license", "")
 ARCHES = {"x86_64": "amd64", "aarch64": "arm64", "any": "all"}
 REL = 8
@@ -241,7 +241,7 @@ def rpm(stage, dest, name, arch, license):
             paths.append("/" + str(p.relative_to(stage)))
     spec = stage / "package.spec"
     spec.write_text(f"""%global _build_id_links none
-%global _buildhost lunar-solar
+%global _buildhost lunisolar
 %global _rpmformat 4
 %global __spec_install_post %{{nil}}
 %global _binary_payload w6T2.xzdio
@@ -329,7 +329,7 @@ def package(prefix, sdk, inventory, out):
             target.parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(ROOT / "LICENSE", target)
     # Receipts belong only to source installs. A native package manager owns its own files.
-    for receipt in prefix.glob("share/*/.lunar-solar-files"):
+    for receipt in prefix.glob("share/*/.lunisolar-files"):
         receipt.unlink()
     portable(prefix, out / portable_name(arch))
     native_packages(prefix, out, arch)

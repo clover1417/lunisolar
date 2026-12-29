@@ -7,7 +7,7 @@ source /etc/os-release
 arch=$(uname -m)
 apps=(lunar-media solar)
 arch_full=(lunar-playback solar-record lunar-text lunar-ocr-data)
-packages=(lunar-solar "${apps[@]}" lunar-gui "${arch_full[@]}")
+packages=(lunisolar "${apps[@]}" lunar-gui "${arch_full[@]}")
 export DEBIAN_FRONTEND=noninteractive
 mkdir /repo
 cd /repo

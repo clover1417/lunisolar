@@ -1,5 +1,5 @@
-pkgbase=lunar-solar
-pkgname=(lunar-solar lunar-media lunar-gui lunar-playback solar solar-record lunar-text lunar-ocr-data)
+pkgbase=lunisolar
+pkgname=(lunisolar lunar-media lunar-gui lunar-playback solar solar-record lunar-text lunar-ocr-data)
 pkgver=@VERSION@
 pkgrel=8
 arch=(x86_64 aarch64)
@@ -17,8 +17,8 @@ _stage() {
 }
 
 _completions() {
-    if [[ -f "$srcdir/usr/share/$1/.lunar-solar-files" ]]; then
-        _stage 644 "share/$1/.lunar-solar-files"
+    if [[ -f "$srcdir/usr/share/$1/.lunisolar-files" ]]; then
+        _stage 644 "share/$1/.lunisolar-files"
     fi
     _stage 644 "share/bash-completion/completions/$1" "share/zsh/site-functions/_$1" \
         "share/fish/vendor_completions.d/$1.fish"
@@ -29,10 +29,10 @@ _icons() {
         "share/icons/hicolor/symbolic/apps/org.lunarsolar.$1-symbolic.svg"
 }
 
-package_lunar-solar() {
+package_lunisolar() {
     pkgdesc='Shared command dispatcher and settings for Lunar and Solar'
     depends=(glibc libgcc)
-    _stage 755 bin/lunar-solar
+    _stage 755 bin/lunisolar
 }
 
 package_lunar-media() {
@@ -40,7 +40,7 @@ package_lunar-media() {
     provides=("lunar=$pkgver-$pkgrel")
     conflicts=(lunar)
     replaces=(lunar)
-    depends=("lunar-solar=$pkgver-$pkgrel")
+    depends=("lunisolar=$pkgver-$pkgrel")
     optdepends=(
         'lunar-gui: native image viewer and annotation tools'
         'lunar-playback: graphical video and audio player'
@@ -51,7 +51,7 @@ package_lunar-media() {
         'yt-dlp: web video resolution'
     )
     mkdir -p "$pkgdir/usr/bin"
-    ln -s lunar-solar "$pkgdir/usr/bin/lunar"
+    ln -s lunisolar "$pkgdir/usr/bin/lunar"
     _stage 644 share/lunar/lunar.toml
     _completions lunar
 }
@@ -78,7 +78,7 @@ package_lunar-playback() {
 
 package_solar() {
     pkgdesc='Solar screenshots, notifications and color picker'
-    depends=("lunar-solar=$pkgver-$pkgrel" glibc libgcc 'libstdc++' libglvnd qt6-base wayland libxcb xcb-util-keysyms)
+    depends=("lunisolar=$pkgver-$pkgrel" glibc libgcc 'libstdc++' libglvnd qt6-base wayland libxcb xcb-util-keysyms)
     optdepends=(
         'layer-shell-qt: position Wayland overlays'
         'qt6-wayland: Wayland support'
@@ -87,7 +87,7 @@ package_solar() {
         'lunar-gui: edit and open screenshots with Lunar'
     )
     _stage 755 bin/solar-capture
-    ln -s lunar-solar "$pkgdir/usr/bin/solar"
+    ln -s lunisolar "$pkgdir/usr/bin/solar"
     _stage 644 share/applications/org.lunarsolar.Solar.desktop share/applications/org.lunarsolar.Solar.Capture.desktop share/solar/solar.toml
     _icons Solar
     _completions solar
