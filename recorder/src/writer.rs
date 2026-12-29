@@ -140,7 +140,9 @@ impl Reel {
         let mut options = Dictionary::new();
         if apple {
             let flags = if cfg!(ffmpeg_7_1) {
-                "hybrid_fragmented+delay_moov"
+                // With delay_moov, FFmpeg 8.0.1 adds samples to the first chunk
+                // again at close, so the index points into the next fragment header.
+                "hybrid_fragmented"
             } else {
                 "frag_keyframe+delay_moov"
             };
