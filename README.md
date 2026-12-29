@@ -12,7 +12,7 @@ I have a moon. I have a sun.
 
 **Uh! Lunisolar.**
 
-The moon has no light of its own. This was understood in Athens in the fifth century BC.
+The moon has no light of its own. Athens knew this by the fifth century BC.
 
 [Install](#install) · [Solar guide](docs/solar.md) · [Lunar guide](docs/lunar.md) · [Print shortcuts](capture/examples/README.md) · [Make it yours](docs/build.md)
 
