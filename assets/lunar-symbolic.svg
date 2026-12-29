@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <path class="foreground" fill="currentColor" d="M8.3 70C8.1 68 8 66 8 64C8 36 28 13 51 9.5C33 29 36 56 52 73C36 81 20 80 8.3 70ZM12 84C57 103 73 47 119 54C119.7 57 120 61 120 64C120 95 95 120 64 120C40 120 20 105 12 84Z"/>
+  <circle cx="82" cy="31" r="18" class="foreground" fill="currentColor"/>
+</svg>

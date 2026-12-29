@@ -1,0 +1,55 @@
+# Lunar settings. A line that starts with # shows the default.
+# Remove the # to change it, or run: lunar config set KEY VALUE
+
+[viewer]
+# Animate the interface
+# animation = true
+# Color behind pictures
+# background = "#101116"
+# Seconds each picture stays in a slideshow
+# slideshow_seconds = 4.0
+# Memory for pictures kept ready, in MiB
+# image_cache_mib = 128
+
+[playback]
+# Starting volume in percent
+# volume = 80.0
+# Starting speed
+# speed = 1.0
+# Start again when a file ends
+# repeat = false
+# Show subtitles when a file has them
+# subtitles = true
+# Preferred subtitle languages in order, for example vi,en
+# subtitle_language = ""
+# Preferred sound languages in order, for example ja,en
+# audio_language = ""
+# Highest web video height, 0 for the best available
+# stream_height = 0
+# Decoder choice, as in mpv --hwdec
+# hardware_decoding = "auto-safe"
+
+[modules]
+# lunar modules disable visual_search
+# lunar modules enable visual_search
+
+[providers]
+# The name on the right is one of your extensions below.
+# ocr = "custom"
+# visual_search = "custom"
+# transcribe = "speech"
+# export = "encoder"
+
+[hooks]
+# after_export = ["custom"]
+# on_image_open = ["custom"]
+
+# [extensions.custom]
+# command = "/home/me/bin/read-image"
+# args = ["--plain"]
+
+[bindings]
+# "Ctrl+Shift+O" = "custom"
+
+[profiles.quiet]
+mute = "yes"

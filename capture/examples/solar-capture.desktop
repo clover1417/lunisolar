@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Solar Screenshot Shortcuts
+Comment=Capture the screen or hold Print to select a region
+Exec=solar --serve
+TryExec=solar
+Icon=org.lunarsolar.Solar
+Terminal=false
+OnlyShowIn=KDE;GNOME;

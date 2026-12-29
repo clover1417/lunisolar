@@ -1,0 +1,33 @@
+[package]
+name = "solar-record"
+description = "Records the screen, sound and camera for Solar"
+license-file = "LICENSE"
+publish = false
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.89"
+
+[dependencies]
+anyhow = "1.0.71"
+ash = "0.38.0"
+clap = { version = "4", default-features = false, features = ["std", "derive", "env", "help", "usage", "error-context"] }
+drm = "0.15.0"
+ffmpeg-next = "9.0.0"
+ffmpeg-sys-next = { version = "9", default-features = false }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+libc = "0.2.147"
+libpulse-binding = "2.30.1"
+log = "0.4.21"
+pipewire = { version = "0.10.1", features = ["v0_3_64"] }
+serde_json = "1.0.103"
+wayland-client = { version = "0.31", features = ["log"] }
+wayland-protocols = { version = "0.32", features = ["client", "unstable", "staging"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+x11rb = { version = "0.14.0", features = ["randr"] }
+zbus = "6.9.0"
+
+[features]
+fault-injection = []
+
+[profile.release]
+lto = "thin"

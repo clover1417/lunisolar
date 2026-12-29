@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="lunar.svg">../assets/lunar.svg</file>
+    </qresource>
+</RCC>

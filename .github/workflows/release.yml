@@ -1,0 +1,149 @@
+name: Draft Linux release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the tag and find the last published packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/release.py "$GITHUB_REF_NAME" --previous previous
+          if [[ ! -s previous/version ]]; then touch previous/first; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: previous
+          path: previous/*
+          if-no-files-found: error
+
+  source:
+    needs: version
+    uses: ./.github/workflows/desktops.yml
+
+  build:
+    needs: source
+    runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        arch: [x86_64, aarch64]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build one payload per processor type on Debian 12
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          test "$(uname -m)" = "$ARCH"
+          mkdir "$RUNNER_TEMP/source" "$RUNNER_TEMP/work"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/source"
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("packaging/libraries.toml", "rb"))["rust-std"]["version"])')
+          rustup toolchain install "$version" --profile minimal
+          rust=$(rustup run "$version" rustc --print sysroot)
+          docker run --rm --init --cpus=2 -v "$RUNNER_TEMP/source:/source:ro" \
+            -v "$rust:/opt/rust:ro" -v "$RUNNER_TEMP/work:/work" \
+            debian:12 bash /source/tools/build-release.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: deliver-${{ matrix.arch }}
+          path: ${{ runner.temp }}/work/out/*
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: inputs-${{ matrix.arch }}
+          path: ${{ runner.temp }}/work/records
+          if-no-files-found: error
+          compression-level: 0
+
+  installed:
+    needs: build
+    uses: ./.github/workflows/desktops.yml
+    with:
+      packages: true
+
+  prepare:
+    needs: installed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: deliver-*
+          path: assets
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: inputs-*
+          path: records
+          merge-multiple: true
+      - name: Assemble notices, source, CycloneDX inventory and checksums
+        run: |
+          python3 tools/release.py "$GITHUB_REF_NAME" --assets assets --records records --notes notes.txt
+          mkdir source
+          git archive HEAD | tar -xf - -C source
+          for tarball in records/*/inputs.tar; do tar xf "$tarball" -C source; done
+          tar czf "lunisolar-$GITHUB_REF_NAME-source.tar.gz" source
+          (cd assets && sha256sum --check --strict SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: release-material
+          path: |
+            notes.txt
+            lunisolar-*-source.tar.gz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verified-assets
+          path: assets/*
+          if-no-files-found: error
+          compression-level: 0
+
+  draft:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: release-material
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: verified-assets
+          path: assets
+      - id: provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: |
+            assets/*
+            lunisolar-*-source.tar.gz
+      - name: Create a draft for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+        run: |
+          (cd assets && sha256sum --check --strict SHA256SUMS)
+          cp "$BUNDLE" lunisolar.sigstore.json
+          gh release create "$GITHUB_REF_NAME" assets/* lunisolar-*-source.tar.gz lunisolar.sigstore.json \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Lunar and Solar $GITHUB_REF_NAME" \
+            --notes-file notes.txt

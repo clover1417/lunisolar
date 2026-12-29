@@ -1,0 +1,151 @@
+name: Linux desktop checks
+on:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      packages:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  containers:
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        arch: [x86_64, aarch64]
+        distro:
+          - {name: debian-12, image: 'debian:12'}
+          - {name: debian-13, image: 'debian:13'}
+          - {name: ubuntu-24.04, image: 'ubuntu:24.04'}
+          - {name: ubuntu-26.04, image: 'ubuntu:26.04'}
+          - {name: ubuntu-26.10, image: 'ubuntu:26.10'}
+          - {name: fedora, image: 'fedora:latest'}
+          - {name: opensuse, image: 'opensuse/tumbleweed:latest'}
+        include:
+          - arch: x86_64
+            distro: {name: arch, image: 'archlinux:base'}
+          - arch: aarch64
+            distro: {name: arch, image: 'ghcr.io/baerenbude-org/archlinuxarm-arm64v8:4k-pagesize-latest'}
+    name: ${{ matrix.distro.name }} / ${{ matrix.arch }}
+    runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the full source on native hardware
+        if: ${{ !inputs.packages }}
+        env:
+          IMAGE: ${{ matrix.distro.image }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          test "$(uname -m)" = "$ARCH"
+          mkdir "$RUNNER_TEMP/source" "$RUNNER_TEMP/screens"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/source"
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rust=$(rustup run stable rustc --print sysroot)
+          extra=()
+          if [[ "$IMAGE" == debian:12 ]]; then
+            for version in 1.88.0 1.89.0; do
+              rustup toolchain install "$version" --profile minimal
+              extra+=(-v "$(rustup run "$version" rustc --print sysroot):/opt/rust-$version:ro")
+            done
+          fi
+          docker run --rm --init --shm-size=1g "${extra[@]}" \
+            -v "$RUNNER_TEMP/source:/source:ro" -v "$rust:/opt/rust:ro" \
+            -v "$RUNNER_TEMP/screens:/results" "$IMAGE" bash /source/tests/desktops/ci.sh
+      - if: inputs.packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: deliver-*
+          merge-multiple: true
+          path: assets
+      - if: inputs.packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: previous
+          path: previous
+      - name: Install, upgrade, test desktops, remove and run portable
+        if: inputs.packages
+        env:
+          IMAGE: ${{ matrix.distro.image }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          test "$(uname -m)" = "$ARCH"
+          mkdir "$RUNNER_TEMP/source" "$RUNNER_TEMP/screens"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/source"
+          docker run --rm --init --shm-size=1g --cpus=2 \
+            -v "$RUNNER_TEMP/source:/source:ro" -v "$PWD/assets:/assets:ro" \
+            -v "$PWD/previous:/previous:ro" -v "$RUNNER_TEMP/screens:/results" \
+            "$IMAGE" bash /source/tests/desktops/packages.sh "$GITHUB_REF_NAME"
+      - name: Take the results back from the container's root user
+        if: always()
+        run: sudo chown -R "$USER" "$RUNNER_TEMP/screens"
+      - name: Keep screenshots, logs and timings
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ inputs.packages && 'installed' || 'desktops' }}-${{ matrix.distro.name }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/screens
+          retention-days: 7
+
+  desktop-vm:
+    needs: containers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build with Clang on the Ubuntu VM
+        if: ${{ !inputs.packages }}
+        run: |
+          systemd-detect-virt --vm
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential clang cmake libcairo2 poppler-utils xfce4 xfce4-session xfce4-panel xfdesktop4 xfwm4 xserver-xorg-core xserver-xorg-video-dummy \
+            xauth xdotool x11-utils dbus-x11 fonts-dejavu-core libgl1-mesa-dri \
+            qt6-base-dev qt6-declarative-dev qt6-shadertools-dev qt6-svg-dev libqt6opengl6-dev \
+            qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-dialogs \
+            qml6-module-qtquick-layouts qml6-module-qtquick-window qml6-module-qtquick-templates \
+            qml6-module-qtquick-shapes qml6-module-qtqml-workerscript qml6-module-qtqml-models \
+            qml6-module-qtcore qml6-module-qt-labs-folderlistmodel libxcb-keysyms1-dev libxcb-xfixes0-dev \
+            libwayland-dev libmpv-dev mpv ffmpeg libzbar-dev ninja-build libtesseract-dev libleptonica-dev \
+            pkg-config libpipewire-0.3-dev libpulse-dev libclang-dev libdrm-dev libvulkan-dev \
+            libavcodec-dev libavdevice-dev libavfilter-dev libavformat-dev libavutil-dev libswresample-dev libswscale-dev
+          rustup toolchain install stable --profile minimal
+          CC=clang CXX=clang++ RUSTUP_TOOLCHAIN=stable make test check-paths CHECK_DBUS=1 JOBS=2
+      - if: inputs.packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: deliver-x86_64
+          path: assets
+      - name: Install the released programs on the Ubuntu VM
+        if: inputs.packages
+        run: |
+          systemd-detect-virt --vm
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev xfce4 xfce4-session xfce4-panel xfdesktop4 xfwm4 \
+            xserver-xorg-core xserver-xorg-video-dummy xauth xdotool x11-utils dbus-x11 fonts-dejavu-core libgl1-mesa-dri
+          sudo mkdir /repo
+          sudo cp assets/*.deb /repo/
+          (cd /repo && dpkg-scanpackages . /dev/null | sudo tee Packages >/dev/null)
+          echo 'deb [trusted=yes] file:/repo ./' | sudo tee /etc/apt/sources.list.d/sweethome.list
+          sudo apt-get update
+          sudo apt -y install lunar-media solar
+          mkdir -p build
+          ln -s /usr/bin build/bin
+      - name: Capture the Xfce desktop and view the PNG
+        run: bash tests/desktops/vm.sh
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ inputs.packages && 'installed-solar-to-lunar' || 'solar-to-lunar' }}
+          path: build/vm
+          if-no-files-found: error
+          retention-days: 14

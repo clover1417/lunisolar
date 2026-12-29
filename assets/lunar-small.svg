@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="57" y1="7" x2="68" y2="121">
+      <stop offset="0" stop-color="#5168a5"/>
+      <stop offset=".37" stop-color="#141a43"/>
+      <stop offset=".67" stop-color="#0a0d2b"/>
+      <stop offset="1" stop-color="#493889"/>
+    </linearGradient>
+    <linearGradient id="arc" gradientUnits="userSpaceOnUse" x1="37" y1="18" x2="53" y2="79">
+      <stop offset="0" stop-color="#efffff"/>
+      <stop offset="0.25" stop-color="#6bfff0"/>
+      <stop offset="0.5" stop-color="#2cc7ff"/>
+      <stop offset="0.75" stop-color="#208aff"/>
+      <stop offset="1" stop-color="#3425cb"/>
+    </linearGradient>
+    <linearGradient id="silk" gradientUnits="userSpaceOnUse" x1="53" y1="55" x2="73" y2="90">
+      <stop offset="0" stop-color="#acffff"/>
+      <stop offset="0.333" stop-color="#46e7ff"/>
+      <stop offset="0.667" stop-color="#2c8bff"/>
+      <stop offset="1" stop-color="#4d2ef5"/>
+    </linearGradient>
+    <linearGradient id="plum" gradientUnits="userSpaceOnUse" x1="47" y1="97" x2="99" y2="87">
+      <stop offset="0" stop-color="#7858ff"/>
+      <stop offset="0.5" stop-color="#a78cff"/>
+      <stop offset="1" stop-color="#ddcaff"/>
+    </linearGradient>
+    <linearGradient id="orb" gradientUnits="userSpaceOnUse" x1="77" y1="24" x2="77" y2="51">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#eaffff"/>
+      <stop offset="1" stop-color="#9cf2ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#tile)" d="M43 6H85C109 6 122 19 122 43V85C122 109 109 122 85 122H43C19 122 6 109 6 85V43C6 19 19 6 43 6Z"/>
+  <circle cx="80" cy="34" r="15" fill="url(#orb)"/>
+  <path fill="url(#arc)" d="M52 18.5C33 22 17 41 17 64C17 70 18 75 21 81H68C39 72 33 43 52 18.5Z"/>
+  <path fill="url(#silk)" d="M18 73C20 83.6 25.4 92.6 33 99.3L42 105L66 105L110 57C77 46 48 96 18 73Z"/>
+  <path fill="url(#plum)" d="M33 99.3C41.2 106.6 52 111 64 111C93 111 116 86 110 57C82 58 65 111 33 99.3Z"/>
+</svg>

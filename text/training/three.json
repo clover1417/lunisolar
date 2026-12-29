@@ -1,0 +1,16 @@
+{
+  "labels": "0cb6233926a21ccde4f920cdcfe847570f7a599cd669b92750570f54141f238d",
+  "train.list": [
+    31025,
+    "cbda8241c83908f3312f4fdee9ac47baebaa0abf0829a87fbde62a5c66339d60"
+  ],
+  "natural.list": [
+    32919,
+    "c1246a1b723266d9553761baca0ca392a0b3709340f53a6f51ad68631f106b16"
+  ],
+  "latin_float": "a4d50e2d8b2201d14df47dfd1e3a49ff7a18071abf2faffae6bd73af7d42e06a",
+  "metadata": "3f2dd528c98bcd966f6f7a74203162ba42678fb49fc01423589f896102d8f501",
+  "steps": 80000,
+  "refine_steps": 12500,
+  "model": "8d64af8c2a7801ab8629da5387f590bd8813febb8385744e39d07db412cd61c9"
+}

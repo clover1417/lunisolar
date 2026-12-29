@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Solar Camera
+Exec=solar camera
+Icon=camera-web
+Terminal=false
+Categories=AudioVideo;Recorder;
+Keywords=Camera;Webcam;Video;
