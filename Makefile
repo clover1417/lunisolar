@@ -27,9 +27,9 @@ all: cli $(if $(filter 1,$(GUI)),gui) $(if $(filter 1,$(CAPTURE)),capture $(if $
 
 cli:
 	$(CARGO_ENV) $(CARGO) build --release --target-dir "$(CLI_TARGET)" $(RUST_OPTS)
-	install -Dm755 "$(CLI_TARGET)/release/lunar" "$(BIN)/lunar-solar"
+	install -Dm755 "$(CLI_TARGET)/release/lunar" "$(BIN)/lunisolar"
 	rm -f "$(BIN)/lunar" "$(BIN)/solar"
-	for app in $(APPS); do ln -sfn lunar-solar "$(BIN)/$$app"; done
+	for app in $(APPS); do ln -sfn lunisolar "$(BIN)/$$app"; done
 
 gui:
 	cmake -S gui -B "$(ROOT)/gui" $(CMAKE_OPTS) -DPLAYBACK=$(PLAYBACK)
@@ -98,7 +98,7 @@ endif
 ifeq ($(TERMINAL)$(EXPORT),11)
 	$(TEST_ENV) python3 tests/providers.py "$(BIN)"
 endif
-	python3 -B tests/install.py "$(BIN)/lunar-solar"
+	python3 -B tests/install.py "$(BIN)/lunisolar"
 ifeq ($(LUNAR)$(SOLAR)$(GUI)$(PLAYBACK)$(CAPTURE)$(RECORD)$(TEXT),1111111)
 	python3 -B tests/uninstall.py "$(ROOT)"
 endif
@@ -119,9 +119,9 @@ install: all
 .PHONY: stage
 stage:
 	python3 -B tools/ownership.py check "$(DESTDIR)$(PREFIX)" $(APPS)
-	install -Dm755 "$(BIN)/lunar-solar" "$(DESTDIR)$(PREFIX)/bin/lunar-solar"
+	install -Dm755 "$(BIN)/lunisolar" "$(DESTDIR)$(PREFIX)/bin/lunisolar"
 	set -e; for app in $(APPS); do \
-		ln -sfn lunar-solar "$(DESTDIR)$(PREFIX)/bin/$$app"; \
+		ln -sfn lunisolar "$(DESTDIR)$(PREFIX)/bin/$$app"; \
 		install -Dm644 "assets/$$app.toml" "$(DESTDIR)$(PREFIX)/share/$$app/$$app.toml"; \
 		mkdir -p $(addprefix "$(DESTDIR)$(PREFIX)/share"/,bash-completion/completions zsh/site-functions fish/vendor_completions.d); \
 		"$(BIN)/$$app" completions bash > "$(DESTDIR)$(PREFIX)/share/bash-completion/completions/$$app"; \

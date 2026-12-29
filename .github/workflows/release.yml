@@ -99,14 +99,14 @@ jobs:
           mkdir source
           git archive HEAD | tar -xf - -C source
           for tarball in records/*/inputs.tar; do tar xf "$tarball" -C source; done
-          tar czf "lunar-solar-$GITHUB_REF_NAME-source.tar.gz" source
+          tar czf "lunisolar-$GITHUB_REF_NAME-source.tar.gz" source
           (cd assets && sha256sum --check --strict SHA256SUMS)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: release-material
           path: |
             notes.txt
-            lunar-solar-*-source.tar.gz
+            lunisolar-*-source.tar.gz
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -136,14 +136,14 @@ jobs:
         with:
           subject-path: |
             assets/*
-            lunar-solar-*-source.tar.gz
+            lunisolar-*-source.tar.gz
       - name: Create a draft for review
         env:
           GH_TOKEN: ${{ github.token }}
           BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
         run: |
           (cd assets && sha256sum --check --strict SHA256SUMS)
-          cp "$BUNDLE" lunar-solar.sigstore.json
-          gh release create "$GITHUB_REF_NAME" assets/* lunar-solar-*-source.tar.gz lunar-solar.sigstore.json \
+          cp "$BUNDLE" lunisolar.sigstore.json
+          gh release create "$GITHUB_REF_NAME" assets/* lunisolar-*-source.tar.gz lunisolar.sigstore.json \
             --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Lunar and Solar $GITHUB_REF_NAME" \
             --notes-file notes.txt

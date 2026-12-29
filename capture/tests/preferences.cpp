@@ -399,11 +399,11 @@ int main(int argc, char** argv) {
         QTemporaryDir root;
         const auto probe = root.filePath("preferences-test");
         if (!root.isValid() || !QFile::copy(qt.applicationFilePath(), probe) ||
-            !QFile::copy(argv[1], root.filePath("lunar-solar")))
+            !QFile::copy(argv[1], root.filePath("lunisolar")))
             return 1;
         for (const auto& name : QStringList{"lunar", "solar"})
             if ((name == mode || mode == "both") &&
-                !QFile::link(root.filePath("lunar-solar"), root.filePath(name)))
+                !QFile::link(root.filePath("lunisolar"), root.filePath(name)))
                 return 1;
         qputenv("SETTINGS_TEST_APPS", mode.toUtf8());
         if (QProcess::execute(probe, {}) != 0)

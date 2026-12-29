@@ -42,7 +42,7 @@ def digest(path):
 
 def launcher(app):
     path = root / "bin" / app
-    return path.parent.resolve() == path.parent and path.is_symlink() and path.readlink() == Path("lunar-solar")
+    return path.parent.resolve() == path.parent and path.is_symlink() and path.readlink() == Path("lunisolar")
 
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -53,10 +53,10 @@ for feature in ("gui", "playback", "capture", "record"):
     parser.add_argument("--" + feature, type=int, default=1)
 args = parser.parse_args()
 root = args.prefix.resolve()
-shared = root / "bin/lunar-solar"
+shared = root / "bin/lunisolar"
 for app in args.apps:
     link = root / "bin" / app
-    receipt = root / "share" / app / ".lunar-solar-files"
+    receipt = root / "share" / app / ".lunisolar-files"
     if receipt.is_symlink() or receipt.parent.resolve() != receipt.parent:
         raise SystemExit(f"Refusing to follow a symlink to {receipt}")
     if args.action == "check":
@@ -66,14 +66,14 @@ for app in args.apps:
     saved = json.loads(receipt.read_text()) if receipt.is_file() else {}
     if args.action == "remember":
         saved.update({name: digest(root / name) for name in files(app)})
-        saved["bin/lunar-solar"] = digest(shared)
+        saved["bin/lunisolar"] = digest(shared)
         receipt.write_text(json.dumps(saved, sort_keys=True) + "\n")
         # Installing just one app can also upgrade the other app's dispatcher.
         other = "solar" if app == "lunar" else "lunar"
         sibling = root / "share" / other / receipt.name
         if other not in args.apps and sibling.is_file() and sibling.resolve() == sibling:
             data = json.loads(sibling.read_text())
-            data["bin/lunar-solar"] = saved["bin/lunar-solar"]
+            data["bin/lunisolar"] = saved["bin/lunisolar"]
             sibling.write_text(json.dumps(data, sort_keys=True) + "\n")
     elif saved:
         for name in files(app):
@@ -84,5 +84,5 @@ for app in args.apps:
             link.unlink()
         receipt.unlink()
         if (shared.parent.resolve() == shared.parent and not any(map(launcher, ("lunar", "solar")))
-                and saved.get("bin/lunar-solar") and digest(shared) == saved["bin/lunar-solar"]):
+                and saved.get("bin/lunisolar") and digest(shared) == saved["bin/lunisolar"]):
             shared.unlink()

@@ -68,7 +68,7 @@ if(BUILD_TESTING)
     set(test_env "QT_QPA_PLATFORM=offscreen;QT_QPA_PLATFORMTHEME=;QT_STYLE_OVERRIDE=Fusion;XDG_CURRENT_DESKTOP=")
     add_executable(preferences-test tests/preferences.cpp)
     target_link_libraries(preferences-test PRIVATE shutter Qt6::Test)
-    add_test(NAME preferences COMMAND preferences-test "${CMAKE_CURRENT_BINARY_DIR}/../bin/lunar-solar")
+    add_test(NAME preferences COMMAND preferences-test "${CMAKE_CURRENT_BINARY_DIR}/../bin/lunisolar")
     set_tests_properties(preferences PROPERTIES SKIP_RETURN_CODE 77)
     set_tests_properties(capture-unit preferences PROPERTIES TIMEOUT 20
         ENVIRONMENT "${test_env};DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null")

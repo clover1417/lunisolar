@@ -34,14 +34,14 @@ The [packages](../README.md#install) come in eight parts, so you can leave out w
 
 | Package | What it adds | Needs |
 | --- | --- | --- |
-| `lunar-media` | The `lunar` command: terminal browser, playback in the terminal, export | `lunar-solar` |
+| `lunar-media` | The `lunar` command: terminal browser, playback in the terminal, export | `lunisolar` |
 | `lunar-gui` | Lunar's window and the picture editor | `lunar-media` |
 | `lunar-playback` | Video and sound in that window | `lunar-gui` |
-| `solar` | Screenshots, the frozen screen, the color picker | `lunar-solar` |
+| `solar` | Screenshots, the frozen screen, the color picker | `lunisolar` |
 | `solar-record` | Recording the screen, camera and voice | `solar` |
 | `lunar-text` | Reading text from pictures, PDFs and subtitles | |
 | `lunar-ocr-data` | The model that recognizes the letters | |
-| `lunar-solar` | What both apps share. It comes along by itself | |
+| `lunisolar` | What both apps share. It comes along by itself | |
 
 With apt, dnf and zypper, `lunar-media` and `solar` bring the rest unless you tell them not to. Arch installs only what you name, so name the last part you want. `lunar-playback` brings the window and the command with it.
 

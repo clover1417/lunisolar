@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"]["version"]
-SITE = "https://github.com/clover1417/lunar-solar"
+SITE = "https://github.com/clover1417/lunisolar"
 LIBS = tomllib.loads((ROOT / "packaging/libraries.toml").read_text())
 TEXT = {"leptonlib", "tesseract", "libjpeg-turbo"}
 COOKIE = dict(url="https://raw.githubusercontent.com/rust-bakery/cookie-factory/"
@@ -138,7 +138,7 @@ def inventory(work, cache, out):
             texts.append(data)
         targets = {"lunar-text" if name in TEXT else "solar-record"}
         if name == "rust-std":
-            targets = {"lunar-solar", "lunar-text", "solar-record"}
+            targets = {"lunisolar", "lunar-text", "solar-record"}
         if name == "openh264":
             targets.add("lunar-playback")
         for target in targets:
@@ -153,7 +153,7 @@ def inventory(work, cache, out):
     if rust != LIBS["rust-std"]["version"]:
         raise ValueError(f"Wrong Rust toolchain: {rust}")
     edges["lunar-playback"] = {refs["openh264"]}
-    for folder, package in [(".", "lunar-solar"), ("text", "lunar-text"), ("recorder", "solar-record")]:
+    for folder, package in [(".", "lunisolar"), ("text", "lunar-text"), ("recorder", "solar-record")]:
         texts, graph, direct = crates(ROOT / folder, cache, sources, add)
         for key, deps in graph.items():
             edges[key].update(deps)
@@ -178,9 +178,9 @@ def inventory(work, cache, out):
     edges["lunar-text"].add(add(row))
     for package, sections in notices.items():
         (out / f"{package}.txt").write_text("\n".join(sections))
-    for package in notices.keys() - {"lunar-solar"}:
+    for package in notices.keys() - {"lunisolar"}:
         rows[package] = {"type": "application", "name": package, "version": VERSION, "bom-ref": package}
-        edges["lunar-solar"].add(package)
+        edges["lunisolar"].add(package)
     graph = {k: sorted(v) for k, v in edges.items()}
     (out / "inventory.json").write_text(json.dumps({"components": rows, "dependencies": graph}, sort_keys=True))
     with tarfile.open(out / "inputs.tar", "w") as tar:

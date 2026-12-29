@@ -8,7 +8,7 @@ paths = {prefix, Path.home(), *(Path(p).resolve() for p in sys.argv[2:] if p)}
 checked = 0
 failed = False
 for folder, pattern in (("bin", "lunar*"), ("bin", "solar*"), ("lib/lunar", "*.so*"),
-                        ("lib/lunar-solar", "*/*.so*")):
+                        ("lib/lunisolar", "*/*.so*")):
     for file in sorted((prefix / folder).glob(pattern)):
         if file.is_symlink() or not file.is_file():
             continue
