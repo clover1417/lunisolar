@@ -1,26 +1,26 @@
-```text
-       .#.     ....                                                    .##########.
-    .###.    .@@@@@@@       ##     ##  ## ##  ##  ####  #####       .#=#######===####.
-  .####      @@@@@@@@.      ##     ##  ## ### ## ##  ## ##  ##    .##=.###============#.
- .#####      @@@@@@@@       ##     ##  ## ###### ###### #####    .##== ##==..    ..#####.
-.#####.       ..@@@.        ##     ##  ## ## ### ##  ## ## ##   .##=== .. .@@@@. .=######.
-#######           ..====%.  ######  ####  ##  ## ##  ## ##  ##  ###===   @@@@@@@@ .===####
-########      .=====%%%%%%                                      ###===. .@@@@@@@@. .===###
-#########. .======%%%%%%%%   #####  ####  ##      ####  #####   ####===. @@@@@@@@   ===###
-.=######========%%%%%%%%%.  ##     ##  ## ##     ##  ## ##  ##  .######=. .@@@@. .. ===##.
- .============%%%%%%%%%%.    ####  ##  ## ##     ###### #####    .#####..    ..==## ==##.
-  .========%%%%%%%%%%%%.        ## ##  ## ##     ##  ## ## ##     .#============###.=##.
-    .%%%%%%%%%%%%%%%%.      #####   ####  ###### ##  ## ##  ##      .####===#######=#.
-       .%%%%%%%%%%.                                                    .##########.
-```
+<p align="center">
+  <img src="assets/lunar.svg" width="200" height="200" alt="Lunar">
+  <img src="docs/images/plus.svg" width="96" height="200" alt="plus">
+  <img src="assets/solar.svg" width="200" height="200" alt="Solar">
+</p>
+
+<h1 align="center">Lunar and Solar</h1>
+
+<div align="center">
 
 I have a moon. I have a sun.
 
-Uh!
+**Uh! Lunisolar.**
 
-Lunisolar.
+The moon has no light of its own. Athens knew this by the fifth century BC.
 
-The moon has no light of its own. This was understood in Athens in the fifth century BC, when Anaxagoras taught that whatever the moon shows us was first given to it by the sun. He also taught that the sun was a burning stone, larger than the Peloponnese. For this he was charged with impiety, and he ended his days in exile. People will forgive you for being wrong much sooner than they will forgive you for explaining the light.
+[Install](#install) · [Solar guide](docs/solar.md) · [Lunar guide](docs/lunar.md) · [Print shortcuts](capture/examples/README.md) · [Make it yours](docs/build.md)
+
+![Hold Print, resize the region, highlight the hillside and draw an arrow in Solar](docs/images/print.webp)
+
+</div>
+
+It was Anaxagoras who taught that whatever the moon shows us was first given to it by the sun. He also taught that the sun was a burning stone, larger than the Peloponnese. For this he was charged with impiety, and he ended his days in exile. People will forgive you for being wrong much sooner than they will forgive you for explaining the light.
 
 In the *Republic*, Plato asks us to picture prisoners who have been chained in a cave since childhood, facing a wall. Shadows pass across it. The prisoners give the shadows names, they hold small contests over which one will come next, and they take them for the world. One prisoner is set free and climbs out into the day, and at first can't bear to look at the sun, which had been the cause of everything there was to see. When the prisoner returns to tell the others, they conclude that the trip has ruined a perfectly good pair of eyes.
 
@@ -31,10 +31,6 @@ It has an excellent refresh rate. The shadows on it are your work, your friends,
 Neither is complete by itself. Kant wrote that thoughts without content are empty, and intuitions without concepts are blind. In the same way, a viewer with nothing to show is empty, and a screenshot that nobody ever opens is blind.
 
 It follows that **Solar** takes the screenshots and **Lunar** opens them.
-
-![Hold Print, resize the region, highlight the hillside and draw an arrow in Solar](docs/images/print.webp)
-
-[Install](#install) · [Solar guide](docs/solar.md) · [Lunar guide](docs/lunar.md) · [Print shortcuts](capture/examples/README.md) · [Make it yours](docs/build.md)
 
 ## The less Greek version
 
