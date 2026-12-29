@@ -11,7 +11,7 @@ Say what happened, how to make it happen again, and the output of `lunar --versi
 - A screenshot, recording or recognized text leaves the computer without a click on **Search** or **Translate**.
 - Another user on the same computer can read your captures or control Solar.
 
-A file that simply won't open is a normal [issue](https://github.com/clover1417/lunar-solar/issues).
+A file that simply won't open is a normal [issue](https://github.com/clover1417/lunisolar/issues).
 
 ## Which version gets fixed
 

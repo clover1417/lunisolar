@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"]["version"]
-SITE = "https://github.com/clover1417/lunar-solar"
+SITE = "https://github.com/clover1417/lunisolar"
 LIBS = tomllib.loads((ROOT / "packaging/libraries.toml").read_text())
 TEXT = {"leptonlib", "tesseract", "libjpeg-turbo"}
 COOKIE = dict(url="https://raw.githubusercontent.com/rust-bakery/cookie-factory/"

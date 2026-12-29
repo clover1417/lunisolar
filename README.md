@@ -8,11 +8,18 @@
 
 <div align="center">
 
-I have a moon. I have a sun.
-
+I have a moon. I have a sun.<br>
 **Uh! Lunisolar.**
 
-The moon has no light of its own. Athens knew this by the fifth century BC.
+I have a screen. I have a Print key.<br>
+**Uh! Screenshot.**
+
+Lunisolar. Screenshot.<br>
+**Uh! Screen-lunisolar-shot.**
+
+There's a dance that goes with it. Be glad this is a text file.
+
+...The moon has no light of its own. Athens knew this by the fifth century BC.
 
 [Install](#install) · [Solar guide](docs/solar.md) · [Lunar guide](docs/lunar.md) · [Print shortcuts](capture/examples/README.md) · [Make it yours](docs/build.md)
 
@@ -63,7 +70,7 @@ You may be wondering why the package is called `lunar-media`. It turns out Debia
 
 Want just one of my two? Leave the other name out. Add it later and they'll find each other. On Arch every part has a name of its own, so [pick from the list](docs/build.md#packages).
 
-If your distro isn't in the table, or it's a computer where you can't install anything, the [latest release](https://github.com/clover1417/lunar-solar/releases/latest) has a `.tar.gz`. Unpack it and run `./lunar` or `./solar`. It borrows the Qt 6 and mpv your system already has.
+If your distro isn't in the table, or it's a computer where you can't install anything, the [latest release](https://github.com/clover1417/lunisolar/releases/latest) has a `.tar.gz`. Unpack it and run `./lunar` or `./solar`. It borrows the Qt 6 and mpv your system already has.
 
 ## One key
 
