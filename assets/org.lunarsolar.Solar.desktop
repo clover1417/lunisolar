@@ -1,0 +1,40 @@
+[Desktop Entry]
+Type=Application
+Name=Solar
+GenericName=Screenshots and recording
+Comment=Take a screenshot or record a screen, window or region
+Exec=solar
+Icon=org.lunarsolar.Solar
+StartupWMClass=solar-capture
+Terminal=false
+Categories=Graphics;Utility;
+Keywords=Screenshot;Capture;Color;Annotation;Record;Replay;
+Actions=Screen;Region;Window;Record;Color;Preferences;Setup;
+
+[Desktop Action Screen]
+Name=Take screenshot
+Exec=solar shot
+
+[Desktop Action Region]
+Name=Select a region
+Exec=solar --region --edit
+
+[Desktop Action Window]
+Name=Capture window
+Exec=solar --window
+
+[Desktop Action Record]
+Name=Record screen
+Exec=solar screen
+
+[Desktop Action Preferences]
+Name=Preferences
+Exec=solar preferences
+
+[Desktop Action Color]
+Name=Pick a color
+Exec=solar color
+
+[Desktop Action Setup]
+Name=Set up screenshot access
+Exec=solar --setup

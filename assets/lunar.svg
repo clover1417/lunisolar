@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="heel" gradientUnits="userSpaceOnUse" x1="6" y1="123" x2="122" y2="123">
+      <stop offset="0" stop-color="#070927"/>
+      <stop offset=".14" stop-color="#242050"/>
+      <stop offset=".5" stop-color="#110d2a"/>
+      <stop offset=".86" stop-color="#242050"/>
+      <stop offset="1" stop-color="#070927"/>
+    </linearGradient>
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="63" y1="5" x2="67" y2="121">
+      <stop offset="0" stop-color="#c3e0ff"/>
+      <stop offset=".22" stop-color="#5d6da0"/>
+      <stop offset=".66" stop-color="#3f4371"/>
+      <stop offset="1" stop-color="#7160a9"/>
+    </linearGradient>
+    <linearGradient id="slate" gradientUnits="userSpaceOnUse" x1="47" y1="5" x2="84" y2="122">
+      <stop offset="0" stop-color="#273c75"/>
+      <stop offset=".49" stop-color="#12183d"/>
+      <stop offset=".82" stop-color="#0b0a24"/>
+      <stop offset="1" stop-color="#21153f"/>
+    </linearGradient>
+    <radialGradient id="reflex" gradientUnits="userSpaceOnUse" cx="65" cy="99" r="56">
+      <stop offset="0" stop-color="#7043ff" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#7043ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" gradientUnits="userSpaceOnUse" cx="64" cy="68" r="49">
+      <stop offset="0" stop-color="#03041a" stop-opacity=".61"/>
+      <stop offset=".7" stop-color="#03041a" stop-opacity=".33"/>
+      <stop offset="1" stop-color="#03041a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aura" gradientUnits="userSpaceOnUse" cx="78" cy="36.5" r="31">
+      <stop offset="0" stop-color="#88ffff" stop-opacity="0.61"/>
+      <stop offset="1" stop-color="#659dff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp" gradientUnits="userSpaceOnUse" cx="75" cy="30.5" r="22">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".42" stop-color="#f3ffff"/>
+      <stop offset=".68" stop-color="#aff5ff"/>
+      <stop offset=".88" stop-color="#70c6ff"/>
+      <stop offset="1" stop-color="#b7fcff"/>
+    </radialGradient>
+    <radialGradient id="rimLight" gradientUnits="userSpaceOnUse" cx="47" cy="0" r="60">
+      <stop offset="0" stop-color="#c9eeff" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#c9eeff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arc" gradientUnits="userSpaceOnUse" x1="39" y1="26" x2="49" y2="79">
+      <stop offset="0" stop-color="#e6ffff"/>
+      <stop offset=".23" stop-color="#91ffed"/>
+      <stop offset=".49" stop-color="#29dcff"/>
+      <stop offset=".71" stop-color="#1674f8"/>
+      <stop offset=".93" stop-color="#3322c3"/>
+      <stop offset="1" stop-color="#2e2bb7"/>
+    </linearGradient>
+    <linearGradient id="turn" gradientUnits="userSpaceOnUse" x1="33" y1="23" x2="54" y2="76">
+      <stop offset="0" stop-color="#efffff"/>
+      <stop offset=".51" stop-color="#a6f7ff" stop-opacity=".63"/>
+      <stop offset="1" stop-color="#5eaaff" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="silk" gradientUnits="userSpaceOnUse" x1="50" y1="56" x2="76" y2="90">
+      <stop offset="0" stop-color="#a6ffff"/>
+      <stop offset=".35" stop-color="#43ebff"/>
+      <stop offset=".61" stop-color="#2596ff"/>
+      <stop offset=".84" stop-color="#5244f7"/>
+      <stop offset="1" stop-color="#3827c7"/>
+    </linearGradient>
+    <radialGradient id="glint" gradientUnits="userSpaceOnUse" cx="80" cy="49" r="36">
+      <stop offset="0" stop-color="#efffff" stop-opacity=".95"/>
+      <stop offset=".39" stop-color="#91fcff" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#3263ed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plum" gradientUnits="userSpaceOnUse" x1="46" y1="95" x2="100" y2="87">
+      <stop offset="0" stop-color="#6341df"/>
+      <stop offset=".29" stop-color="#895cff"/>
+      <stop offset=".64" stop-color="#ac8dff"/>
+      <stop offset="1" stop-color="#d1afff"/>
+    </linearGradient>
+    <radialGradient id="shine" gradientUnits="userSpaceOnUse" cx="109" cy="56" r="50">
+      <stop offset="0" stop-color="#fff6ff"/>
+      <stop offset=".4" stop-color="#dfc9ff" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#e494fe" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="31" y1="79" x2="98" y2="60">
+      <stop offset="0" stop-color="#cdffff" stop-opacity=".36"/>
+      <stop offset=".67" stop-color="#fffeff" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#fffeff" stop-opacity=".15"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#heel)" d="M43 5H85C109 5 122 18 122 42V84C122 108 109 121 85 121H43C19 121 6 108 6 84V42C6 18 19 5 43 5Z" transform="translate(0 2)"/>
+  <path fill="url(#rim)" d="M43 5H85C109 5 122 18 122 42V84C122 108 109 121 85 121H43C19 121 6 108 6 84V42C6 18 19 5 43 5Z"/>
+  <path fill="url(#slate)" d="M43 6.5H85C108 6.5 120.5 19 120.5 42V84C120.5 107.5 108 120 85 120H43C20 120 7.5 107.5 7.5 84V42C7.5 19 20 6.5 43 6.5Z"/>
+  <path fill="url(#reflex)" d="M43 6.5H85C108 6.5 120.5 19 120.5 42V84C120.5 107.5 108 120 85 120H43C20 120 7.5 107.5 7.5 84V42C7.5 19 20 6.5 43 6.5Z"/>
+  <circle cx="64" cy="68" r="49" fill="url(#shadow)"/>
+  <path fill="url(#rimLight)" d="M43 6.5H85C108 6.5 120.5 19 120.5 42V84C120.5 107.5 108 120 85 120H43C20 120 7.5 107.5 7.5 84V42C7.5 19 20 6.5 43 6.5Z"/>
+  <circle cx="78" cy="36.5" r="31" fill="url(#aura)"/>
+  <circle cx="78" cy="36.5" r="14.4" fill="url(#lamp)"/>
+  <path fill="url(#arc)" d="M55 19.9C36 22.9 20 41.1 20 63C20 66.4 20.4 69.7 21.1 72.8L28 83L72 82C42 71 31 44 55 19.9Z"/>
+  <path fill="url(#turn)" d="M55 19.9C31 44 42 71 72 82C38 76 26 42 55 19.9Z"/>
+  <path fill="url(#silk)" d="M21.1 72.8C23.2 82 28.2 90.2 35 96.1L64 102L107.5 56C75 45 50 94 21.1 72.8Z"/>
+  <path fill="url(#glint)" d="M21.1 72.8C23.2 82 28.2 90.2 35 96.1L64 102L107.5 56C75 45 50 94 21.1 72.8Z"/>
+  <path fill="url(#ice)" d="M21.1 72.8C50 94 75 45 107.5 56C75 47 50 95.5 21.1 72.8Z"/>
+  <path fill="url(#plum)" d="M32.9 94.1C40.9 102.1 51.9 107 64 107C88.3 107 108 87.3 108 63C108 60.6 107.8 58.3 107.5 56C79 56 62 107 32.9 94.1Z"/>
+  <path fill="url(#shine)" d="M32.9 94.1C40.9 102.1 51.9 107 64 107C88.3 107 108 87.3 108 63C108 60.6 107.8 58.3 107.5 56C79 56 62 107 32.9 94.1Z"/>
+  <path fill="url(#ice)" d="M32.9 94.1C62 107 79 56 107.5 56C80 57 62 109 32.9 94.1Z"/>
+</svg>

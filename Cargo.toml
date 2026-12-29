@@ -1,0 +1,28 @@
+[package]
+name = "lunar"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A native media viewer, player and editor for Linux"
+license = "GPL-3.0-or-later"
+
+[features]
+default = ["terminal","export"]
+terminal = ["dep:crossterm","dep:unicode-width"]
+export = ["dep:tempfile", "dep:signal-hook"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.5", features = ["derive"] }
+clap_complete = "4.5"
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+toml = "0.9"
+toml_edit = "0.23"
+signal-hook = {version = "0.3", optional = true}
+tempfile = { version = "3", optional = true }
+crossterm = {version = "0.29", optional = true}
+unicode-width = {version = "0.2", optional = true}
+
+[profile.release]
+strip = "debuginfo"

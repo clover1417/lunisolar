@@ -1,0 +1,108 @@
+# Solar settings. A line that starts with # shows the default.
+# Remove the # to change it, or run: solar config set KEY VALUE
+
+[capture]
+# Folder for screenshots
+# directory = "~/Pictures/Screenshots"
+# Screenshot file name, with strftime fields
+# filename = "%Y-%m-%d_%H-%M-%S.png"
+# Clicking the notification: open, edit, reveal or a program path
+# on_click = "open"
+# How long to hold Print before it counts as a hold, in ms
+# hold_ms = 220
+# Copy each screenshot
+# clipboard = true
+# Show a notification when something is saved
+# notification = true
+# Include the mouse pointer in screenshots
+# cursor = false
+# Animate the selection screen
+# animation = true
+
+[record]
+# Folder for recordings
+# directory = "~/Videos/Solar"
+# Recording file name, with strftime fields and %app for the program in front
+# filename = "%Y-%m-%d_%H-%M-%S"
+# Give each program a folder of its own
+# app_folders = false
+# What to record: screen [NAME], region X,Y WxH, window APP, camera or audio
+# source = "screen"
+# Small files, high quality, or best for editing
+# quality = "high"
+# 420 plays everywhere, 444 keeps colored text sharp
+# color = "420"
+# File format
+# format = "mp4"
+# Video codec, auto picks one that plays everywhere
+# codec = "auto"
+# auto uses the graphics card when it can
+# encoder = "auto"
+# Require HDR output (currently unsupported)
+# hdr = false
+# Frames per second, display, or content to follow what changes
+# fps = "60"
+# Height of the video
+# scale = "original"
+# Seconds to count down before recording, 0 for none
+# countdown = 3
+# Stop after this many seconds, 0 for never
+# limit_seconds = 0
+# Stop at this file size in MB, 0 for never
+# limit_mb = 0
+# Computer sound: system, apps, off or a PipeWire source name
+# sound = "system"
+# Programs to hear when sound is apps, with commas between them
+# sound_apps = []
+# Volume of the computer's sound in percent
+# sound_volume = 100
+# Microphone: off, default or a PipeWire source name
+# microphone = "off"
+# Volume of the microphone in percent
+# microphone_volume = 100
+# separate adds a track for each source after the mix
+# tracks = "separate"
+# Sound codec
+# audio_codec = "auto"
+# Camera over the picture: off or a device such as /dev/video0
+# camera = "off"
+# Camera place: X,Y,WIDTH as parts of the picture, or a corner such as br 24
+# camera_box = "br 24"
+# Shape of the camera picture
+# camera_shape = "rounded"
+# Show the camera like a mirror
+# camera_mirror = false
+# Include the mouse pointer in recordings
+# cursor = true
+# When the controls are on screen while recording
+# controls = "auto"
+# Outline the recorded screen or mark the corners of a region
+# frame = true
+# Keep the screen on and unlocked while recording
+# keep_awake = true
+# How much instant replay keeps, in seconds
+# replay_seconds = 300
+# Where instant replay keeps it
+# replay_storage = "memory"
+# Start instant replay when the desktop starts
+# replay_autostart = false
+# Allow instant replay to start on battery power
+# replay_on_battery = true
+
+[modules]
+# solar modules disable visual_search
+# solar modules enable visual_search
+
+[providers]
+# The name on the right is one of your extensions below.
+# ocr = "custom"
+# visual_search = "custom"
+# capture = "custom-capture"
+
+[hooks]
+# after_capture = ["custom"]
+# after_record = ["custom"]
+
+# [extensions.custom]
+# command = "/home/me/bin/read-image"
+# args = ["--plain"]

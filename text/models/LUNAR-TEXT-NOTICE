@@ -1,0 +1,20 @@
+Lunar text recognition model
+
+lunar.traineddata derives from tesseract-ocr/tessdata_best, vie.traineddata,
+licensed under the Apache License, Version 2.0. See TESSDATA-LICENSE.
+
+Upstream data:
+https://github.com/tesseract-ocr/tessdata_best/blob/main/vie.traineddata
+https://github.com/tesseract-ocr/langdata_lstm
+
+Changes: extended the character inventory and trained one LSTM on
+training/corpus.txt and synthetic desktop lines in training/screen-labels.tsv.
+Added Greek and Cyrillic letters and trained on the original synthetic
+examples in training/three-lines.tsv.gz with Latin replay. Exported one
+INT8 network without language dictionaries. Glim screenshots and labels
+were used only for evaluation.
+
+Training: training/README.md, train.py, refine.py, screen_render.py,
+three.py and three.json in the training directory.
+SHA-256 of lunar.traineddata:
+8d64af8c2a7801ab8629da5387f590bd8813febb8385744e39d07db412cd61c9
