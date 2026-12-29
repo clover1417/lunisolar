@@ -1,6 +1,6 @@
 <p align="center">
   <img src="assets/lunar.svg" width="200" height="200" alt="Lunar">
-  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/images/plus.svg" width="96" height="200" alt="plus">
   <img src="assets/solar.svg" width="200" height="200" alt="Solar">
 </p>
 
@@ -8,7 +8,11 @@
 
 <div align="center">
 
-Solar catches what's on your screen. Lunar opens it, plays it and lets you change it. For Linux.
+I have a moon. I have a sun.
+
+**Uh! Lunisolar.**
+
+The moon has no light of its own. This was understood in Athens in the fifth century BC.
 
 [Install](#install) · [Solar guide](docs/solar.md) · [Lunar guide](docs/lunar.md) · [Print shortcuts](capture/examples/README.md) · [Make it yours](docs/build.md)
 
@@ -16,13 +20,7 @@ Solar catches what's on your screen. Lunar opens it, plays it and lets you chang
 
 </div>
 
-I have a moon. I have a sun.
-
-Uh!
-
-Lunisolar.
-
-The moon has no light of its own. This was understood in Athens in the fifth century BC, when Anaxagoras taught that whatever the moon shows us was first given to it by the sun. He also taught that the sun was a burning stone, larger than the Peloponnese. For this he was charged with impiety, and he ended his days in exile. People will forgive you for being wrong much sooner than they will forgive you for explaining the light.
+It was Anaxagoras who taught that whatever the moon shows us was first given to it by the sun. He also taught that the sun was a burning stone, larger than the Peloponnese. For this he was charged with impiety, and he ended his days in exile. People will forgive you for being wrong much sooner than they will forgive you for explaining the light.
 
 In the *Republic*, Plato asks us to picture prisoners who have been chained in a cave since childhood, facing a wall. Shadows pass across it. The prisoners give the shadows names, they hold small contests over which one will come next, and they take them for the world. One prisoner is set free and climbs out into the day, and at first can't bear to look at the sun, which had been the cause of everything there was to see. When the prisoner returns to tell the others, they conclude that the trip has ruined a perfectly good pair of eyes.
 
