@@ -15,7 +15,7 @@ jobs:
   containers:
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 5
       matrix:
         arch: [x86_64, aarch64]
         distro:
@@ -83,6 +83,9 @@ jobs:
             -v "$RUNNER_TEMP/source:/source:ro" -v "$PWD/assets:/assets:ro" \
             -v "$PWD/previous:/previous:ro" -v "$RUNNER_TEMP/screens:/results" \
             "$IMAGE" bash /source/tests/desktops/packages.sh "$GITHUB_REF_NAME"
+      - name: Take the results back from the container's root user
+        if: always()
+        run: sudo chown -R "$USER" "$RUNNER_TEMP/screens"
       - name: Keep screenshots, logs and timings
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
