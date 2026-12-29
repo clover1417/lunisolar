@@ -6,6 +6,16 @@
 
 <h1 align="center">Lunar and Solar</h1>
 
+<div align="center">
+
+Solar catches what's on your screen. Lunar opens it, plays it and lets you change it. For Linux.
+
+[Install](#install) · [Solar guide](docs/solar.md) · [Lunar guide](docs/lunar.md) · [Print shortcuts](capture/examples/README.md) · [Make it yours](docs/build.md)
+
+![Hold Print, resize the region, highlight the hillside and draw an arrow in Solar](docs/images/print.webp)
+
+</div>
+
 I have a moon. I have a sun.
 
 Uh!
@@ -23,10 +33,6 @@ It has an excellent refresh rate. The shadows on it are your work, your friends,
 Neither is complete by itself. Kant wrote that thoughts without content are empty, and intuitions without concepts are blind. In the same way, a viewer with nothing to show is empty, and a screenshot that nobody ever opens is blind.
 
 It follows that **Solar** takes the screenshots and **Lunar** opens them.
-
-![Hold Print, resize the region, highlight the hillside and draw an arrow in Solar](docs/images/print.webp)
-
-[Install](#install) · [Solar guide](docs/solar.md) · [Lunar guide](docs/lunar.md) · [Print shortcuts](capture/examples/README.md) · [Make it yours](docs/build.md)
 
 ## The less Greek version
 
