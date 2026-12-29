@@ -1,0 +1,119 @@
+pkgbase=lunar-solar
+pkgname=(lunar-solar lunar-media lunar-gui lunar-playback solar solar-record lunar-text lunar-ocr-data)
+pkgver=@VERSION@
+pkgrel=8
+arch=(x86_64 aarch64)
+license=(GPL-3.0-or-later)
+options=(!strip !debug)
+source=(payload.tar)
+sha256sums=('@PAYLOAD_SHA256@')
+
+_stage() {
+    local mode=$1 file
+    shift
+    for file; do
+        install -Dm"$mode" "$srcdir/usr/$file" "$pkgdir/usr/$file"
+    done
+}
+
+_completions() {
+    if [[ -f "$srcdir/usr/share/$1/.lunar-solar-files" ]]; then
+        _stage 644 "share/$1/.lunar-solar-files"
+    fi
+    _stage 644 "share/bash-completion/completions/$1" "share/zsh/site-functions/_$1" \
+        "share/fish/vendor_completions.d/$1.fish"
+}
+
+_icons() {
+    _stage 644 "share/icons/hicolor/"{scalable,16x16,24x24}"/apps/org.lunarsolar.$1.svg" \
+        "share/icons/hicolor/symbolic/apps/org.lunarsolar.$1-symbolic.svg"
+}
+
+package_lunar-solar() {
+    pkgdesc='Shared command dispatcher and settings for Lunar and Solar'
+    depends=(glibc libgcc)
+    _stage 755 bin/lunar-solar
+}
+
+package_lunar-media() {
+    pkgdesc='Lunar command line, terminal browser and export tools'
+    provides=("lunar=$pkgver-$pkgrel")
+    conflicts=(lunar)
+    replaces=(lunar)
+    depends=("lunar-solar=$pkgver-$pkgrel")
+    optdepends=(
+        'lunar-gui: native image viewer and annotation tools'
+        'lunar-playback: graphical video and audio player'
+        'solar: screenshots and desktop color picker'
+        'lunar-text: text extraction'
+        'mpv: terminal playback'
+        'ffmpeg: metadata and export'
+        'yt-dlp: web video resolution'
+    )
+    mkdir -p "$pkgdir/usr/bin"
+    ln -s lunar-solar "$pkgdir/usr/bin/lunar"
+    _stage 644 share/lunar/lunar.toml
+    _completions lunar
+}
+
+package_lunar-gui() {
+    pkgdesc='Lunar Qt Quick viewer and image editor'
+    depends=("lunar-media=$pkgver-$pkgrel" glibc libgcc 'libstdc++' libglvnd qt6-base qt6-declarative qt6-svg)
+    optdepends=(
+        'qt6-imageformats: additional still image decoders'
+        'qt6-wayland: Wayland support'
+        'lunar-playback: video and audio playback'
+        'ffmpeg: fallback image decoding'
+    )
+    _stage 755 bin/lunar-gui
+    _stage 644 share/applications/org.lunarsolar.Lunar.desktop
+    _icons Lunar
+}
+
+package_lunar-playback() {
+    pkgdesc='Lunar graphical media engine'
+    depends=("lunar-gui=$pkgver-$pkgrel" glibc libgcc 'libstdc++' libglvnd qt6-base qt6-declarative mpv)
+    _stage 755 lib/lunar/liblunar-video.so
+}
+
+package_solar() {
+    pkgdesc='Solar screenshots, notifications and color picker'
+    depends=("lunar-solar=$pkgver-$pkgrel" glibc libgcc 'libstdc++' libglvnd qt6-base wayland libxcb xcb-util-keysyms)
+    optdepends=(
+        'layer-shell-qt: position Wayland overlays'
+        'qt6-wayland: Wayland support'
+        'solar-record: video, sound, camera and replay'
+        'wl-clipboard: background clipboard handoff on Wayland'
+        'lunar-gui: edit and open screenshots with Lunar'
+    )
+    _stage 755 bin/solar-capture
+    ln -s lunar-solar "$pkgdir/usr/bin/solar"
+    _stage 644 share/applications/org.lunarsolar.Solar.desktop share/applications/org.lunarsolar.Solar.Capture.desktop share/solar/solar.toml
+    _icons Solar
+    _completions solar
+}
+
+package_solar-record() {
+    pkgdesc='Solar screen, camera and audio recording worker'
+    depends=("solar=$pkgver-$pkgrel" ffmpeg libpulse pipewire)
+    _stage 755 bin/solar-record
+    _stage 644 share/licenses/solar-record/recorder share/applications/org.lunarsolar.Solar.Voice.desktop share/applications/org.lunarsolar.Solar.Camera.desktop
+}
+
+package_lunar-text() {
+    pkgdesc='Native text, document, caption and OCR reader'
+    depends=(glibc libgcc tesseract leptonica)
+    optdepends=(
+        'lunar-ocr-data: bundled recognizer for image text and scanned documents'
+        'poppler: PDF text and page rendering'
+        'ffmpeg: media frames and subtitles'
+    )
+    _stage 755 bin/lunar-text
+}
+
+package_lunar-ocr-data() {
+    pkgdesc='Shared OCR model for Latin, Greek and Cyrillic text'
+    arch=(any)
+    license=(Apache-2.0)
+    _stage 644 share/lunar-text/models/{lunar.traineddata,TESSDATA-LICENSE,LUNAR-TEXT-NOTICE}
+}

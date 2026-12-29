@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="57" y1="7" x2="68" y2="121">
+      <stop offset="0" stop-color="#396d78"/>
+      <stop offset=".36" stop-color="#092032"/>
+      <stop offset=".67" stop-color="#061425"/>
+      <stop offset="1" stop-color="#1a5060"/>
+    </linearGradient>
+    <linearGradient id="jade" gradientUnits="userSpaceOnUse" x1="45" y1="47" x2="97" y2="25">
+      <stop offset="0" stop-color="#fffbaf"/>
+      <stop offset=".29" stop-color="#9dffd6"/>
+      <stop offset=".54" stop-color="#2ef7bc"/>
+      <stop offset="1" stop-color="#0889b7"/>
+    </linearGradient>
+    <linearGradient id="orb" gradientUnits="userSpaceOnUse" x1="64" y1="49" x2="64" y2="80">
+      <stop offset="0" stop-color="#ffffce"/>
+      <stop offset="0.5" stop-color="#fff777"/>
+      <stop offset="1" stop-color="#f4d532"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#tile)" d="M43 6H85C109 6 122 19 122 43V85C122 109 109 122 85 122H43C19 122 6 109 6 85V43C6 19 19 6 43 6Z"/>
+  <path fill="url(#jade)" d="M45 21C69 10 97 21 107 45C88 36 67 32 46 46C44 38 43 29 45 21Z"/>
+  <path fill="url(#jade)" d="M45 21C69 10 97 21 107 45C88 36 67 32 46 46C44 38 43 29 45 21Z" transform="rotate(90 64 64)"/>
+  <path fill="url(#jade)" d="M45 21C69 10 97 21 107 45C88 36 67 32 46 46C44 38 43 29 45 21Z" transform="rotate(180 64 64)"/>
+  <path fill="url(#jade)" d="M45 21C69 10 97 21 107 45C88 36 67 32 46 46C44 38 43 29 45 21Z" transform="rotate(270 64 64)"/>
+  <circle cx="64" cy="64" r="16.5" fill="url(#orb)"/>
+</svg>

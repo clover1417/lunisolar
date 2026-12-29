@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Solar Capture
+Comment=Take and annotate screenshots
+Exec="@capture_program@"
+Icon=org.lunarsolar.Solar
+NoDisplay=true
+Terminal=false
+Categories=Graphics;Utility;
+X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2

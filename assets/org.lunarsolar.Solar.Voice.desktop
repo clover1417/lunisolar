@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Solar Voice Recorder
+Exec=solar voice
+Icon=audio-input-microphone
+Terminal=false
+Categories=AudioVideo;Recorder;
+Keywords=Voice;Audio;Microphone;Sound;

@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Lunar
+GenericName=Media Viewer
+Comment=View, play, compare and edit pictures, video and audio
+Icon=org.lunarsolar.Lunar
+Exec=lunar open -- %F
+Terminal=false
+StartupNotify=true
+StartupWMClass=Lunar
+Categories=Graphics;Viewer;AudioVideo;Player;Photography;
+MimeType=image/png;image/jpeg;image/webp;image/gif;image/svg+xml;image/svg+xml-compressed;image/tiff;image/bmp;image/x-icon;image/avif;image/heif;image/heic;image/jxl;image/x-xbitmap;image/x-xpixmap;image/x-portable-pixmap;image/x-portable-graymap;image/x-portable-bitmap;image/x-portable-anymap;video/mp4;video/webm;video/x-matroska;video/quicktime;video/x-msvideo;video/x-flv;video/mpeg;video/ogg;video/x-ms-wmv;video/mp2t;video/3gpp;audio/mpeg;audio/flac;audio/mp4;audio/aac;audio/x-wav;audio/ogg;audio/opus;audio/webm;audio/x-matroska;audio/x-aiff;audio/x-ms-wma;application/ogg;application/vnd.apple.mpegurl;
+Keywords=Photos;Music;Video;Editor;Media;Compare;
+Actions=Edit;
+
+[Desktop Action Edit]
+Name=Edit media
+Exec=lunar edit -- %F

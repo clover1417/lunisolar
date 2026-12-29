@@ -1,0 +1,349 @@
+Save as / Lưu thành
+Open file / Mở tệp
+Search / Tìm kiếm
+Cập nhật phần mềm
+Screen recorder
+Graphics: High
+Render quality
+Biểu tượng ứng dụng
+Faster playback
+Chất lượng đầu ra
+Ảnh chụp cửa sổ
+Kích thước ban đầu
+Trình phát phương tiện
+Close window
+Copy image
+Video settings
+Export a copy
+Keep original
+Sort by name
+One more chapter
+About the author
+Text recognition
+Upload complete
+New tab
+Title and subtitle
+Measure this in pixels
+Read more
+Notification sound
+Connected devices
+Swipe to browse
+Select next item
+Audio input level
+last.frame_007.png
+src/main.rs:134
+user@example.org
+Backspace Ctrl+Z
+Undo / Redo
+Pause 00:03:01
+CPU 8% GPU 10%
+HDR H.265 MP4
+1080p 60 fps
+1.25x • 44.1 kHz
+64 × 64 px
+Ảnh 720 × 480
+45 × 60
+256 × 128
+1280 × 720
+320 × 240
+2048 × 1024
+112 × 64
+Bộ nhớ tạm
+Màn hình cảm ứng
+Lưu dưới dạng ảnh
+Đăng nhập tài khoản
+Tổng thời lượng
+Chọn vùng màn hình
+Công cụ thiết kế
+Bảng điều khiển
+Chiều nay có mưa
+Đường phố buổi tối
+Lịch sử trò chuyện
+Từ điển tiếng Việt
+Bánh mì và cà phê
+Mùa hè năm ấy
+Gửi lời chào
+Ước mơ của tôi
+Ngôn ngữ hiển thị
+Cảm ơn mọi người
+Tiếng Anh giao tiếp
+Chuyển đổi định dạng
+Ảnh và âm thanh
+KẾT NỐI THIẾT BỊ
+THƯ VIỆN HÌNH ẢNH
+XÓA DỮ LIỆU
+THÔNG BÁO MỚI
+ĐIỀU CHỈNH ĐỘ SÁNG
+Mở thư mục tải xuống
+Trở về trang chủ
+Trợ lý giọng nói
+Kéo và thả tệp
+Đặt lại mật khẩu
+Cảnh báo đột quỵ
+Phòng ngừa đột quỵ
+Khánh Hòa điều trị đột quỵ
+Hỗ trợ bệnh nhân đột quỵ
+ĐỘT QUỴ
+NGỪA ĐỘT QUỴ
+KHOA ĐỘT QUỴ
+Không ỵ lại
+XY xy Ỵ ỵ
+Yên ắng Ỳ Ỷ Ỹ Ỵ
+Y y ỳ ỷ ỹ ỵ
+Guide du français
+Ça va très bien
+Un garçon français
+Français et anglais
+Çà et là
+Réglages de l'écran
+Afficher le menu
+Café du matin
+Une belle soirée
+Öffnen und schließen
+Größe wählen
+Straße und Fußweg
+Übersetzung öffnen
+Bücher und Grüße
+Drücken Sie Enter
+Für den Export
+Über dieses Fenster
+Türen und Flüsse
+Página de inicio
+El niño y el árbol
+Mañana por la tarde
+Open in Lunar
+Choose another player
+Welcome to the gallery
+Add to favorites
+Manage albums
+Previous frame
+Screenshot saved
+Tap to view
+No matching files
+Show all folders
+Color selection
+100% zoom level
+Workspace 1 of 4
+Last opened yesterday
+Battery remaining
+2640 × 1485
+1024 × 768
+14 × 29 points
+Set volume to 72%
+Copy text from selection
+Show subtitles
+Scan the image
+Check recent downloads
+Gần đây đã mở
+Xem ảnh lớn
+Thay đổi âm lượng
+Thiết bị đầu vào
+Hiển thị ảnh động
+Tìm kiếm bằng hình ảnh
+Tải xuống từ bộ nhớ
+Thu nhỏ cửa sổ
+Bản dịch tự động
+Mặt trời buổi sáng
+Chiều tối nhiều mây
+Chẩn đoán đột quỵ
+Đưa người bệnh đột quỵ đến viện
+Nguy cơ đột quỵ não
+Sau cơn đột quỵ
+Flâner dans les rues
+Où sont les fichiers ?
+À côté de l'écran
+Le cœur de Noël
+Une œuvre complète
+Maître de conférence
+Enregistrer sous
+Tout sélectionner
+Bibliothèque musicale
+Photo de famille
+Ce garçon est français
+Ça commence demain
+Votre boîte de réception
+Un été à l'hôtel
+Leçon numéro dix
+Forêt à l'aube
+Öffne die Einstellungen
+Große und kleine Bilder
+Über die Anwendung
+Schaltfläche auswählen
+Die grüne Straße
+Frühstück für zwei
+Schließen und zurück
+Bücher und Märchen
+Bildschirmgröße
+Kühles Wasser
+Änderungen übernehmen
+Äpfel und Öl
+Música y películas
+Nueva contraseña
+Añadir un vídeo
+Configuración rápida
+Español e inglés
+¿Dónde está mi menú?
+¡Qué alegría!
+Año de publicación
+Actualización disponible
+Desde el último día
+Siguiente página
+Niños y niñas
+Comenzar sesión
+Reprodução automática
+Alterações de áudio
+Visualização de mídia
+Configurações da câmera
+Tamanho do vídeo
+Pão de açúcar
+Seleção de arquivos
+Fotografias de verão
+Cor da página
+Você está conectado
+Mais opções
+Informações úteis
+Città e paesi
+Immagine più grande
+Dov'è il caffè?
+Velocità di riproduzione
+Qualità del suono
+È già lunedì
+Apri l'ultima attività
+Perché non è qui?
+Nästa bild
+Öppna mappen
+Välj språk
+Återgå till början
+Spara ändringar
+Högre volym
+Mörkt läge
+Tänd skärmen
+Förhandsgranskning
+Ændr størrelsen
+Vælg en større mappe
+Ønsket billedstørrelse
+Åbn en fil
+Gem skærmbillede
+Følg ændringerne
+Æble og pære
+Vælg sprog
+Søg i billeder
+Tilføj nye bøger
+Årstider og vejr
+Højre og venstre
+Käytä asetuksia
+Päivitä kirjasto
+Lähetä tiedosto
+Näytä viimeisimmät
+Südametunnistus
+Eesti keel ja sõnastik
+Ööpäeva jooksul
+Põhja ja lõuna
+Görüntü ayarları
+Açık ve koyu
+Geri dön
+İleri ve geri
+Öğe seçin
+Görünüm değiştir
+Işık ve gölge
+Şehir ışıkları
+Çalışma alanı
+İndirilen dosyalar
+Şarkı listesi
+Dosyayı değiştir
+Düğmeye basın
+Değişiklikleri kaydet
+Çıkış yap
+İçeriği göster
+Giriş ve çıkış
+Zażółć gęślą jaźń
+Załącz plik
+Otwórz zdjęcie
+Wybierz język
+Ustawienia dźwięku
+Długość nagrania
+Rozpocznij odtwarzanie
+Powrót do głównego okna
+Pamięć urządzenia
+Sprawdź dostępność
+Następna część
+Źródło muzyki
+Łódź i Gdańsk
+Środa i piątek
+Żółty liść
+Zdjęcia z podróży
+Głośność dźwięku
+Wyświetl szczegóły
+Jakość wideo
+Uložit obrázek
+Předchozí stránka
+Další snímek
+Přehrát video
+Otevřít soubor
+Nastavení přehrávání
+Změnit velikost
+Černá a bílá
+Žádná další data
+Příliš žluťoučký kůň
+Zobrazit výběr
+Výchozí složka
+Přidat záložku
+Uložení obrázků
+Větší písmo
+Vstupní zařízení
+Přeskočit dopředu
+Vytvořit zástupce
+Vrátiť späť
+Ďalší súbor
+Pridať obrázky
+Zväčšiť okno
+Zvoliť možnosť
+Prejsť na začiatok
+Ďakujeme za návštevu
+Uložiť zmeny
+Zapnúť a vypnúť
+Nahrávať zvuk
+Otvori fotografiju
+Sačuvaj izmjene
+Zadnja snimka zaslona
+Veličina prozora
+Želite li još?
+Pronađi sljedeći
+Postavke uređaja
+Uredi sadržaj
+Nastavi čitanje
+Čas predvajanja
+Dodaj bližnjico
+Uredi sliko
+Beállítások
+Képernyőkép mentése
+Külső eszközök
+Következő kép
+Nagyítás és kicsinyítés
+Fényerő növelése
+Betűméret módosítása
+Első és utolsó
+Fájl megnyitása
+Lejátszási idő
+Keresés a könyvtárban
+Új név és cím
+Szűrők kiválasztása
+Idő és időtartam
+Gyűjtemény frissítése
+Redare automată
+Alegeți o imagine
+Schimbă limba
+Înapoi și înainte
+Ștergeți selecția
+Deschide fișierul
+Căutare rapidă
+Afișează detalii
+Înregistrări noi
+Dimensiune inițială
+Mișcare și sunet
+Încărcare completă
+Setări avansate
+Atenție la spațiu
+Adăugați în listă
+Lățime și înălțime
+Vizualizați conținutul
