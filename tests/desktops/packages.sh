@@ -31,6 +31,8 @@ case "$ID" in
         ;;
     arch|archarm|archlinuxarm)
         family=arch
+        # Containers often block pacman's download sandbox.
+        sed -i '/^\[options\]/a DisableSandbox' /etc/pacman.conf
         pacman -Syu --needed --noconfirm base-devel
         printf '\n[sweethome]\nSigLevel = Never\nServer = file:///repo\n' >> /etc/pacman.conf
         ;;
