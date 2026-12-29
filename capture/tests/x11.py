@@ -31,7 +31,11 @@ def control_ready(root):
             with socket.socket(socket.AF_UNIX) as client:
                 client.settimeout(0.5)
                 if client.connect_ex(str(path)) == 0:
-                    return path
+                    # listen() precedes X11 shortcut registration. Wait for the
+                    # event loop to accept and close this empty connection.
+                    client.shutdown(socket.SHUT_WR)
+                    if not client.recv(1):
+                        return path
     return None
 
 
@@ -109,13 +113,23 @@ def run_test(binary, root):
         def hint():
             return app.primaryScreen().grabWindow(0, 734, 110, 165, 30).toImage()
 
+        def resized():
+            corner = app.primaryScreen().grabWindow(0, 319, 149, 1, 1).toImage()
+            return corner.pixelColor(0, 0).name() == "#ffffff"
+
+        # Let the toolbar fade in only after the resize is visible.
+        until(resized, "resize handle at the snapped corner")
         xdo("mousemove", 491, 381, "sleep", "0.36")
         idle = hint()
-        xdo("mousemove", 932, 126, "sleep", "0.35")
+        xdo("mousemove", 932, 126)
+        until(lambda: hint() != idle, "eraser hint on hover")
         hovered = hint()
-        xdo("mousemove", 491, 381, "key", *(["Tab"] * 10), "sleep", "0.35")
+        xdo("mousemove", 491, 381)
+        until(lambda: hint() == idle, "eraser hint cleared")
+        xdo("key", *(["Tab"] * 10))
+        until(lambda: hint() == hovered, "eraser hint on Tab")
         focused = hint()
-        assert hovered != idle and focused == hovered, "expected identical highlighter hint on Tab and hover"
+        assert hovered != idle and focused == hovered, "expected identical eraser hint on Tab and hover"
         xdo("key", "space", "k", "sleep", "0.28")
         xdo("mousemove", 768, 241, "mousedown", 1, "mousemove", 817, 241, "mouseup", 1)
         xdo("key", "Escape")

@@ -302,6 +302,8 @@ class Workflow:
             focus = snap("highlighter-tab").copy(66, 321, 132, 42)
             assert changed(hover, idle) > 1000 and changed(hover, focus) < 60, "missing or different Tab hint"
         with self.viewer("play", video, "--fullscreen", "--mpv=ao=null", "--pause", "--start", "1") as wid:
+            # The controls hide on their own. Bring them back before the first picture.
+            x("mousemove", "--window", wid, 640, 320, "sleep", 0.27)
             before = snap("rate-before")
             x("mousemove", "--window", wid, 1082, 760, "click", 1, "sleep", 0.24)
             popup = snap("rate-open")
