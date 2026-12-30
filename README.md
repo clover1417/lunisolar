@@ -51,7 +51,9 @@ The difference is that these two know about each other. Solar captures the scree
 
 ## Install
 
-There are packages for x86_64 and ARM64. They come from [sweethome](https://github.com/clover1417/sweethome), where I publish all my apps. Add it once, and updates arrive with the rest of your system:
+I haven't published the packages yet, so for the moment it's [make and make install](#build-it-yourself).
+
+They'll be there for x86_64 and ARM64, from [sweethome](https://github.com/clover1417/sweethome), where I publish all my apps. Add it once, and updates arrive with the rest of your system:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/clover1417/sweethome/main/setup.sh | sudo bash
