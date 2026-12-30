@@ -3,6 +3,7 @@
 ## 0.1.1
 
 - Reading japanese, chinese and korean text from pictures now works with the reader your package manager installs. On arch that's `llama-cpp`. [How to set it up](text/README.md#mixed-script-images)
+- A broken message from another program could cut the recorder off from the desktop. That was a bug in zbus, a library it uses, and it's updated.
 
 ## 0.1.0
 
