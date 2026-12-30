@@ -107,6 +107,7 @@ class Workflow:
 
     def picture(self, name):
         target = self.output / f"{name}.png"
+        target.unlink(missing_ok=True)  # Solar never overwrites a picture.
         capture(self.binary, target)
         return target
 
@@ -194,9 +195,17 @@ class Workflow:
             def press(px, py):
                 x("mousemove", "--window", wid, px, py, "click", 1, "sleep", .15)
 
-            def copy():
-                key("ctrl+c")
-                return QImage(str(self.copy_file())).convertToFormat(QImage.Format.Format_RGB32)
+            def copied(check, message):
+                # A closing sheet still swallows Ctrl+C, so ask again until the picture is right.
+                def ask():
+                    key("ctrl+c")
+                    try:
+                        found = QImage(str(self.copy_file())).convertToFormat(QImage.Format.Format_RGB32)
+                    except sp.CalledProcessError:
+                        return False
+                    return check(found)
+
+                wait(ask, message)
 
             # A 512x288 picture in this viewport starts at (310,159), scaled by 954/512.
             press(32, 90)
@@ -205,17 +214,15 @@ class Workflow:
                   "mousemove", "--window", wid, *end, "mouseup", 1, "sleep", .12)
             self.picture("crop-selection")
             key("Return")
-            cropped = copy()
-            assert cropped == source.copy(64, 40, 356, 174), f"crop: {cropped.size()}"
+            copied(lambda found: found == source.copy(64, 40, 356, 174), "cropped picture")
             key("ctrl+z")
-            assert copy() == source, "crop undo did not restore source"
+            copied(lambda found: found == source, "source after crop undo")
             press(140, 388)
             x("type", "--clearmodifiers", "--delay", 16, "256")
             key("Return")
-            resized = copy()
-            assert (resized.width(), resized.height()) == (256, 144), f"resize: {resized.size()}"
+            copied(lambda found: (found.width(), found.height()) == (256, 144), "picture resized to 256x144")
             key("ctrl+z")
-            assert copy() == source, "resize undo did not restore source"
+            copied(lambda found: found == source, "source after resize undo")
         print("Mouse crop, copied pixels, resize ratio and both undos checked", flush=True)
 
     def folder_picker(self, wid, sheet):
@@ -292,29 +299,55 @@ class Workflow:
             assert (shot.width(), shot.height()) == (1280, 800)
             return shot
 
+        def settled(name, box, ready, nudge=None):
+            # Slow machines need longer to draw. Nudging the mouse keeps the player controls up meanwhile.
+            shots = []
+
+            def ask():
+                if nudge:
+                    x("mousemove", "--window", nudge, 620 + 40 * (len(shots) % 2), 320, "sleep", 0.1)
+                shots.append(snap(name))
+                return (len(shots) > 1 and ready(shots[-1])
+                        and changed(shots[-2].copy(*box), shots[-1].copy(*box)) < 60)
+
+            wait(ask, name, 12)
+            return shots[-1]
+
         with self.viewer("edit", image, "--fullscreen") as wid:
-            x("mousemove", "--window", wid, 32, 342, "sleep", 0.12)
+            hint = (66, 321, 132, 42)
+            x("mousemove", "--window", wid, 670, 440)
+            idle = settled("highlighter-idle", hint, lambda shot: True).copy(*hint)
+            x("mousemove", "--window", wid, 32, 342)
+            hover = settled("highlighter-hover", hint,
+                            lambda shot: changed(idle, shot.copy(*hint)) > 1000).copy(*hint)
+            x("mousemove", "--window", wid, 670, 440)
+            settled("highlighter-away", hint, lambda shot: changed(idle, shot.copy(*hint)) < 60)
             # Six enabled header actions, then the rail from Crop to Highlighter.
-            hover = snap("highlighter-hover").copy(66, 321, 132, 42)
-            x("mousemove", "--window", wid, 670, 440, "sleep", 0.19)
-            idle = snap("highlighter-idle").copy(66, 321, 132, 42)
             key(*(["Tab"] * 12))
-            focus = snap("highlighter-tab").copy(66, 321, 132, 42)
-            assert changed(hover, idle) > 1000 and changed(hover, focus) < 60, "missing or different Tab hint"
+            settled("highlighter-tab", hint, lambda shot: changed(hover, shot.copy(*hint)) < 60)
         with self.viewer("play", video, "--fullscreen", "--mpv=ao=null", "--pause", "--start", "1") as wid:
-            before = snap("rate-before")
+            corner, picker, label = (961, 659, 242, 121), (961, 659, 242, 37), (1056, 740, 50, 40)
+
+            def controls(shot):
+                # The controls darken the bottom of the video while they are up.
+                return qGray(shot.pixel(1000, 695)) < qGray(shot.pixel(1000, 400)) - 40
+
+            def closed(shot):
+                return controls(shot) and changed(before.copy(*picker), shot.copy(*picker)) < 60
+
+            def opened(shot):
+                return changed(before.copy(*picker), shot.copy(*picker)) > 6000
+
+            before = settled("rate-before", corner, controls, wid)
             x("mousemove", "--window", wid, 1082, 760, "click", 1, "sleep", 0.24)
-            popup = snap("rate-open")
+            popup = settled("rate-open", corner, opened, wid)
             assert changed(before.copy(1000, 350, 80, 80), popup.copy(1000, 350, 80, 80)) < 60, "panel covered video"
-            assert changed(before.copy(961, 659, 242, 37), popup.copy(961, 659, 242, 37)) > 6000, "missing rate choices"
             key("Right", "Return")
-            x("mousemove", "--window", wid, 640, 320, "sleep", 0.27)
-            after = snap("rate-changed")
-            assert changed(before.copy(1056, 740, 50, 40), after.copy(1056, 740, 50, 40)) > 50, "rate unchanged"
-            assert changed(before.copy(961, 659, 242, 37), after.copy(961, 659, 242, 37)) < 60, "rate picker stayed open"
-            x("mousemove", "--window", wid, 40, 760, "sleep", 0.27)
-            expanded = snap("volume-expanded")
-            assert changed(expanded.copy(77, 756, 68, 8), after.copy(77, 756, 68, 8)) > 60, "missing volume slider"
+            after = settled("rate-changed", corner, closed, wid)
+            assert changed(before.copy(*label), after.copy(*label)) > 50, "rate unchanged"
+            x("mousemove", "--window", wid, 40, 760)
+            slider = (77, 756, 68, 8)
+            settled("volume-expanded", slider, lambda shot: changed(after.copy(*slider), shot.copy(*slider)) > 60)
             # The viewer context exits with Ctrl+Q while the rate picker has keyboard focus.
             x("mousemove", "--window", wid, 1082, 760, "click", 1, "sleep", 0.24)
         print("Hover and Tab hint, inline rate change and volume reveal checked", flush=True)
@@ -340,24 +373,32 @@ class Workflow:
                 assert cols and rows, f"{name}: missing registration mark"
                 return cols[0], rows[0], cols[-1], rows[-1]
 
+            def steady(name, ready=lambda edges: True):
+                seen = []
+
+                def ask():
+                    seen.append(bounds(name))
+                    return len(seen) > 1 and seen[-1] == seen[-2] and ready(seen[-1])
+
+                wait(ask, f"{name} picture at rest", 12)
+                return seen[-1]
+
             key("equal", "equal", "equal")
-            time.sleep(.1)
-            centered = bounds("centered")
+            centered = steady("centered", lambda edges: edges[2] - edges[0] >= 400)
             x("mousemove", "--window", wid, 600, 288, "mousedown", 1, "sleep", .04,
               "mousemove", "--window", wid, 660, 260, "sleep", .05, "mouseup", 1)
-            before = bounds("before")
+            before = steady("before", lambda edges: edges != centered)
             left, top, right, bottom = before
             assert right - left >= 400 and bottom - top >= 150, f"zoom failed: {before}"
             assert abs(left - centered[0] - 60) <= 1 and abs(top - centered[1] + 28) <= 1, (centered, before)
             x("key", "--clearmodifiers", "ctrl+t", "sleep", .05)
             entering = bounds("entering")
             self.provider("reader")
-            active = bounds("active")
+            active = steady("active")
             key("minus")
-            assert bounds("rescaled") != active, "zoom in text mode did not change the image"
+            wait(lambda: bounds("rescaled") != active, "zoom in text mode")
             key("Escape")
-            time.sleep(.15)
-            restored = bounds("restored")
+            restored = steady("restored", lambda edges: edges == before)
             for state, edges in [("entering", entering), ("active", active), ("restored", restored)]:
                 assert max(abs(a - b) for a, b in zip(before, edges)) <= 1, (state, before, edges)
             print(f"Zoomed Ctrl+T registration: {before}, {entering}, {active}, {restored}", flush=True)
@@ -368,10 +409,13 @@ class Workflow:
                 x("mousemove", "--window", wid, px, py, "click", 1, "sleep", .14)
 
             def at(name, expected):
-                frame = QImage(str(self.picture(name)))
-                # Six pixels above centre only the thumb reaches this row.
-                lit = [px for px in range(80, 278) if frame.pixelColor(px, 204).green() > 165]
-                assert lit and abs((lit[0] + lit[-1]) / 2 - expected) <= 2, (name, lit, expected)
+                def ask():
+                    frame = QImage(str(self.picture(name)))
+                    # Six pixels above centre only the thumb reaches this row.
+                    lit = [px for px in range(80, 278) if frame.pixelColor(px, 204).green() > 165]
+                    return lit and abs((lit[0] + lit[-1]) / 2 - expected) <= 2
+
+                wait(ask, f"{name} thumb at {expected}")
 
             click(32, 342)  # Highlighter
             click(168, 210)
@@ -499,7 +543,12 @@ def main():
         sessions, _ = screen("openbox")
         try:
             workflow = Workflow(binary, output)
-            workflow.run()
+            try:
+                workflow.run()
+            except Exception:
+                with contextlib.suppress(Exception):
+                    workflow.picture("failed")
+                raise
         finally:
             for session in sessions:
                 session.terminate()

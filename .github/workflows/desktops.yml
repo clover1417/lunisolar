@@ -30,7 +30,7 @@ jobs:
           - arch: x86_64
             distro: {name: arch, image: 'archlinux:base'}
           - arch: aarch64
-            distro: {name: arch, image: 'ghcr.io/baerenbude-org/archlinuxarm-arm64v8:4k-pagesize-latest'}
+            distro: {name: arch, image: 'menci/archlinuxarm:latest'}
     name: ${{ matrix.distro.name }} / ${{ matrix.arch }}
     runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 75
@@ -56,7 +56,7 @@ jobs:
               extra+=(-v "$(rustup run "$version" rustc --print sysroot):/opt/rust-$version:ro")
             done
           fi
-          docker run --rm --init --shm-size=1g "${extra[@]}" \
+          docker run --rm --init --cap-add=SYS_NICE --shm-size=1g "${extra[@]}" \
             -v "$RUNNER_TEMP/source:/source:ro" -v "$rust:/opt/rust:ro" \
             -v "$RUNNER_TEMP/screens:/results" "$IMAGE" bash /source/tests/desktops/ci.sh
       - if: inputs.packages
@@ -79,7 +79,7 @@ jobs:
           test "$(uname -m)" = "$ARCH"
           mkdir "$RUNNER_TEMP/source" "$RUNNER_TEMP/screens"
           git archive HEAD | tar -xf - -C "$RUNNER_TEMP/source"
-          docker run --rm --init --shm-size=1g --cpus=2 \
+          docker run --rm --init --cap-add=SYS_NICE --shm-size=1g --cpus=2 \
             -v "$RUNNER_TEMP/source:/source:ro" -v "$PWD/assets:/assets:ro" \
             -v "$PWD/previous:/previous:ro" -v "$RUNNER_TEMP/screens:/results" \
             "$IMAGE" bash /source/tests/desktops/packages.sh "$GITHUB_REF_NAME"

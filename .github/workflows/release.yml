@@ -86,7 +86,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: deliver-*
-          path: assets
+          path: downloads
           merge-multiple: true
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
@@ -95,12 +95,12 @@ jobs:
           merge-multiple: true
       - name: Assemble notices, source, CycloneDX inventory and checksums
         run: |
-          python3 tools/release.py "$GITHUB_REF_NAME" --assets assets --records records --notes notes.txt
+          python3 tools/release.py "$GITHUB_REF_NAME" --assets downloads --records records --notes notes.txt
           mkdir source
           git archive HEAD | tar -xf - -C source
           for tarball in records/*/inputs.tar; do tar xf "$tarball" -C source; done
           tar czf "lunisolar-$GITHUB_REF_NAME-source.tar.gz" source
-          (cd assets && sha256sum --check --strict SHA256SUMS)
+          (cd downloads && sha256sum --check --strict SHA256SUMS)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: release-material
@@ -111,39 +111,19 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: verified-assets
-          path: assets/*
+          path: downloads/*
           if-no-files-found: error
           compression-level: 0
 
   draft:
     needs: prepare
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
     permissions:
       contents: write
       id-token: write
       attestations: write
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: release-material
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: verified-assets
-          path: assets
-      - id: provenance
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
-        with:
-          subject-path: |
-            assets/*
-            lunisolar-*-source.tar.gz
-      - name: Create a draft for review
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
-        run: |
-          (cd assets && sha256sum --check --strict SHA256SUMS)
-          cp "$BUNDLE" lunisolar.sigstore.json
-          gh release create "$GITHUB_REF_NAME" assets/* lunisolar-*-source.tar.gz lunisolar.sigstore.json \
-            --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Lunar and Solar $GITHUB_REF_NAME" \
-            --notes-file notes.txt
+    uses: clover1417/sweethome/.github/workflows/draft.yml@main
+    with:
+      title: Lunar and Solar
+      material: release-material
+      notes: notes.txt
+      source: true

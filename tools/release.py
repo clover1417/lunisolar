@@ -24,7 +24,8 @@ def notes(tag):
                if re.fullmatch(rf"(?:\[v?{re.escape(VERSION)}\]|v?{re.escape(VERSION)})(?:\s+.*)?", title)]
     if len(matches) != 1 or not matches[0]:
         raise ValueError(f"Expected one nonempty changelog section for {tag}")
-    return matches[0] + "\n"
+    # A release page doesn't know where the repository's own files are.
+    return re.sub(r"\]\((?!https?:|#)", f"]({SITE}/blob/{tag}/", matches[0]) + "\n"
 
 
 def expected(arch):

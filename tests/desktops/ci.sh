@@ -46,6 +46,8 @@ case "$ID" in
         targets+=(awesome fvwm3 blackbox jwm cage)
         ;;
     arch|archarm|archlinuxarm)
+        # Containers often block pacman's download sandbox.
+        sed -i '/^\[options\]/a DisableSandbox' /etc/pacman.conf
         pacman -Syu --noconfirm --needed ca-certificates shadow util-linux make gcc cmake ninja \
             base-devel clang libdrm vulkan-headers libpulse pipewire zbar wl-clipboard xorg-xsetroot \
             shared-mime-info desktop-file-utils xorg-xauth pyside6 mako pipewire-pulse wireplumber swaybg xorg-xwayland \
