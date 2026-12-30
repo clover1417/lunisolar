@@ -2,7 +2,7 @@
 
 Run from the project root as a regular user. A full run needs the CLI, GUI,
 libmpv plugin and capture module installed together. On every pull request the
-[GitHub Actions workflow](../../.github/workflows/desktops.yml) installs the
+[github actions workflow](../../.github/workflows/desktops.yml) installs the
 [distribution packages](ci.sh) in disposable containers, then takes a screenshot
 on an xfce desktop in a virtual machine and opens it in lunar. On ubuntu and debian,
 install `qml6-module-qt-labs-folderlistmodel` for the qt quick folder picker.
@@ -22,7 +22,7 @@ env -u DISPLAY -u WAYLAND_DISPLAY dbus-run-session -- python3 tests/interactions
 ```
 
 Each trial runs a private D-Bus session, home directory and display. X11 targets
-use a cookie-protected xvfb with TCP disabled. Wayland compositors run headless
+use a cookie-protected xvfb with TCP disabled. wayland compositors run headless
 or nested. The runner builds a fresh environment without the caller's display,
 session bus, clipboard or desktop shortcuts. For additional isolation, run in
 a disposable container with no host display, input, session or home mounts.
@@ -37,7 +37,7 @@ An empty selection, failed check or timeout exits nonzero.
 | Private X server | `xvfb` (no WM) |
 | X11 window managers and shells | `xfwm4`, `marco`, `cinnamon`, `kwin-x11`, `openbox`, `i3`, `awesome`, `bspwm`, `icewm`, `fluxbox`, `herbstluftwm`, `fvwm3`, `jwm`, `blackbox` |
 | Headless wayland | `sway`, `labwc`, `cage`, `river-classic`, `weston`, `kwin`, `gnome` |
-| Wayland nested in private xvfb | `weston-x11` |
+| wayland nested in private xvfb | `weston-x11` |
 | Nested in virtual kwin | `niri`, `hyprland`, `cosmic` |
 
 On debian 12, use `python3 tests/desktops/run.py --jobs 1 sway cage weston-x11`
@@ -49,9 +49,9 @@ viewer environment. The viewer must report wayland and render both fixtures.
 The `weston` target still tests the headless backend directly.
 
 Use `--gpu` to permit hardware rendering when a compositor needs a render node.
-The default forces software rendering. Hyprland uses the lua configuration
+The default forces software rendering. hyprland uses the lua configuration
 API. River Classic 0.3 includes a window manager. Newer river requires a
-separate one. KWin native screenshots require the installed
+separate one. kwin native screenshots require the installed
 `share/applications/org.lunarsolar.Solar.Capture.desktop` to reference the tested executable
 at its actual absolute path. The runner keeps kwin's permission checks enabled.
 

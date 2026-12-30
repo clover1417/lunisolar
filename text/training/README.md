@@ -81,7 +81,7 @@ OMP_THREAD_LIMIT=1 LUNAR_OCR_MODEL=../../glim/build/eng.traineddata \
 | Three-script lunar | 7/2,808 | 10/2,028 |
 | Desktop Latin | 8/2,808 | 6/2,028 |
 | Previous Latin | 20/2,808 | 18/2,028 |
-| Glim English | 8/2,808 | 393/2,028 |
+| glim English | 8/2,808 | 393/2,028 |
 
 An earlier experimental 6,000-step refinement of the previous Latin model added 188 unrelated English interface phrases rendered in eight fonts and three display scales. It improved English to 16 edits but increased mixed edits to 22, and changed a Vietnamese accent in the smoke test. The [glim hover comparison](../README.md#glim-compatibility-measurements) improved from 604 to 610 words and from 474 to 490 full rows out of 628. It still missed glim's thresholds on every page. No glim screenshot or DOM label file was fed to training.
 

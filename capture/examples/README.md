@@ -2,17 +2,17 @@
 
 These examples are opt-in. The installer leaves your key bindings and login session alone. Use a single shortcut owner. Remove or reassign existing Print, Ctrl+Print and Shift+Print bindings in your desktop settings before enabling conflicting shortcuts. Ensure the desktop can launch `solar` from its PATH.
 
-## Hyprland
+## hyprland
 
 The [lua configuration](hyprland.lua) uses the current [hyprland bind syntax](https://wiki.hypr.land/configuring/core/binds/). It starts the service once, routes both Print events, and excludes the selection layer from compositor transitions. Merge the bindings in place of existing screenshot commands. If your compositor uses the older `hyprland.conf` format, use the [legacy example](hyprland-legacy.conf) instead.
 
-## Sway and i3
+## sway and i3
 
 The [sway example](sway.conf) routes separate key-down and release events. The [i3 example](i3.conf) starts solar once and lets its X11 listener own Print directly. Avoid binding the same keys to `bindsym` in i3.
 
 For a session already running, start the corresponding service command once. A reload alone may leave startup-only commands pending until the next login.
 
-## KDE Plasma and gnome
+## kde plasma and gnome
 
 For gnome wayland, install both desktop entries and run `solar --setup` before starting the shortcut service. Granting access creates a full-screen test file. See [gnome screenshot consent](../../docs/portal.md) for permission and file retention behavior.
 

@@ -1,4 +1,4 @@
-# Arch packages from your own build
+# arch packages from your own build
 
 Want the finished packages? [Install them from sweethome](../../README.md#install). This page is for making your own on arch or cachyos, out of the code you just changed.
 

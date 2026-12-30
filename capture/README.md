@@ -1,4 +1,4 @@
-# Solar Capture
+# solar capture
 
 The optional qt 6 helper keeps raw display access, selection and clipboard ownership outside the rust command and the viewer. The editor and hook runner start only when requested. Build from the repository root:
 
@@ -9,9 +9,9 @@ ctest --test-dir build/capture --output-on-failure
 cmake --install build/capture --prefix "$HOME/.local"
 ```
 
-Install the rust `solar` executable in the same bin directory. KWin uses the installed `org.lunarsolar.Solar.Capture.desktop` entry with the matching absolute executable path. Its data directory must be discoverable by the desktop. Staged installs should set the final prefix with cmake and stage with DESTDIR.
+Install the rust `solar` executable in the same bin directory. kwin uses the installed `org.lunarsolar.Solar.Capture.desktop` entry with the matching absolute executable path. Its data directory must be discoverable by the desktop. Staged installs should set the final prefix with cmake and stage with DESTDIR.
 
-Required: C++20, cmake 3.22+, pkg-config, qt 6.4+ Widgets, DBus, Network and Concurrent. Tests use qt Test. Optional build integrations: wayland-client + wayland-scanner, xcb + xcb-keysyms, xcb-xfixes. Qt 6 LayerShellQt is looked up when solar starts, and everything except exact overlay placement works without it. Wayland clipboard handoff uses `wl-copy` when installed. The qt clipboard fallback depends on compositor focus rules.
+Required: C++20, cmake 3.22+, pkg-config, qt 6.4+ Widgets, DBus, Network and Concurrent. Tests use qt Test. Optional build integrations: wayland-client + wayland-scanner, xcb + xcb-keysyms, xcb-xfixes. qt 6 LayerShellQt is looked up when solar starts, and everything except exact overlay placement works without it. wayland clipboard handoff uses `wl-copy` when installed. The qt clipboard fallback depends on compositor focus rules.
 
 ## Commands
 
@@ -59,7 +59,7 @@ Drag and release to capture. Hold Space during a drag to reposition. Ctrl+A then
 
 ## Capture paths and limits
 
-The default `--backend auto` prefers X11, kwin ScreenShot2, or wayland shared-memory capture, then the desktop Screenshot portal. `--backend native` disables the portal fallback; `--backend portal` requests the portal directly. Portal permissions, prompts and cancellation remain under desktop control. A portal may place its own screenshot file on disk. Solar leaves the returned file intact.
+The default `--backend auto` prefers X11, kwin ScreenShot2, or wayland shared-memory capture, then the desktop Screenshot portal. `--backend native` disables the portal fallback; `--backend portal` requests the portal directly. Portal permissions, prompts and cancellation remain under desktop control. A portal may place its own screenshot file on disk. solar leaves the returned file intact.
 
 On wayland, direct output capture uses wlr-screencopy or ext-image-copy-capture when exposed. Optional layer shell gives the frozen overlay a dedicated surface. Restricted desktops use fullscreen windows. Mixed-resolution captures use the highest participating pixel density. Single-output selections preserve the output's native pixel scale. `--cursor` is best effort on native backends.
 
@@ -95,7 +95,7 @@ Final isolated arch linux runs with qt 6.12.1:
 | Session | Cycles passed | PNGs checked | Editor calls | Cancellations | Overwrite attempts rejected |
 |---|---:|---:|---:|---:|---:|
 | Xvfb 960x640, X11 listener | 25/25 | 100/100 | 25/25 | 25/25 | 25/25 |
-| Sway 900x580 inside xvfb, manual controls | 25/25 | 100/100 | 25/25 | 25/25 | 25/25 |
+| sway 900x580 inside xvfb, manual controls | 25/25 | 100/100 | 25/25 | 25/25 | 25/25 |
 
 The daemon stayed up for each series. Values below come from linux /proc at the end of each cycle; RSS and its high-water mark are KiB. Endpoint sizes can fall under memory pressure. These samples cover the test duration only.
 

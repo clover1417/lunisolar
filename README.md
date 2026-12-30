@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="assets/lunar.svg" width="200" height="200" alt="Lunar">
+  <img src="assets/lunar.svg" width="200" height="200" alt="lunar">
   <img src="docs/images/plus.svg" width="96" height="200" alt="plus">
-  <img src="assets/solar.svg" width="200" height="200" alt="Solar">
+  <img src="assets/solar.svg" width="200" height="200" alt="solar">
 </p>
 
 <h1 align="center">Lunar and Solar</h1>
@@ -21,7 +21,7 @@ There's a dance that goes with it. Be glad this is a text file.
 
 ...The moon has no light of its own. Athens knew this by the fifth century BC.
 
-[Install](#install) · [Solar guide](docs/solar.md) · [Lunar guide](docs/lunar.md) · [Print shortcuts](capture/examples/README.md) · [Make it yours](docs/build.md)
+[Install](#install) · [solar guide](docs/solar.md) · [lunar guide](docs/lunar.md) · [Print shortcuts](capture/examples/README.md) · [Make it yours](docs/build.md)
 
 ![Hold Print, resize the region, highlight the hillside and draw an arrow in solar](docs/images/print.webp)
 
@@ -47,19 +47,19 @@ I had one program for drawing on a screenshot and then another one for looking a
 
 In the end I wrote my own, and that also turned into two programs, which I realise doesn't help my argument.
 
-At least these two know about each other, though. Solar captures stuff and lunar opens it, and you can edit it in either one because they share the same drawing tools. So if you only need one, just install one. It's linux only by the way, because getting this right on every linux desktop was plenty of work already.
+At least these two know about each other, though. solar captures stuff and lunar opens it, and you can edit it in either one because they share the same drawing tools. So if you only need one, just install one. It's linux only by the way, because getting this right on every linux desktop was plenty of work already.
 
 ## Install
 
 I haven't published the packages yet, so for the moment it's [make and make install](#build-it-yourself).
 
-Once they're out, they'll be in [sweethome](https://github.com/clover1417/sweethome), which is where I put all my apps, for both x86_64 and ARM64. One line adds it and installs both apps, and after that the updates arrive with the rest of your system. On debian 12, ubuntu 24.04, mint 22 or anything newer, and on fedora and opensuse tumbleweed, it's this one:
+Once they're out, they'll be in [sweethome](https://github.com/clover1417/sweethome), which is where I put all my apps, for both x86_64 and arm64. One line adds it and installs both apps, and after that the updates arrive with the rest of your system. On debian 12, ubuntu 24.04, mint 22 or anything newer, and on fedora and opensuse tumbleweed, it's this one:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/clover1417/sweethome/main/setup.sh | sudo bash -s lunar-media solar
 ```
 
-Arch and cachyos only install what you name, so there it gets a bit longer:
+arch and cachyos only install what you name, so there it gets a bit longer:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/clover1417/sweethome/main/setup.sh | sudo bash -s lunar-playback solar-record lunar-text lunar-ocr-data
@@ -150,8 +150,8 @@ There are two buttons that do send something, but only when you press them. **Se
 
 ## Known limits
 
-- Solar has no scenes and no live streaming.
-- GNOME on wayland asks for [permission first](docs/portal.md). It may keep its own copy of the full screenshot.
+- solar has no scenes and no live streaming.
+- gnome on wayland asks for [permission first](docs/portal.md). It may keep its own copy of the full screenshot.
 - Some desktops only report that a key was pressed, never that you let go, so solar can't tell a tap from a hold there. Holding needs [its own shortcut](capture/examples/README.md#kde-plasma-and-gnome) on those.
 - Chinese, Japanese, Korean and Arabic need the [larger text model](text/README.md#mixed-script-images).
 - Playing a long video backward can stutter when its keyframes are far apart.
@@ -168,7 +168,7 @@ solar config set record.microphone default
 lunar config set record.fps 120              # Solar's setting, from Lunar's command
 ```
 
-Each app keeps its own file, so if you remove one, the other doesn't notice. You can edit them by hand too. Solar checks a changed file before it uses it, so a typo won't break your Print key. [All about settings](docs/build.md#settings)
+Each app keeps its own file, so if you remove one, the other doesn't notice. You can edit them by hand too. solar checks a changed file before it uses it, so a typo won't break your Print key. [All about settings](docs/build.md#settings)
 
 ## Build it yourself
 
@@ -185,10 +185,10 @@ If you want to change something and send it back, start with [CONTRIBUTING.md](C
 
 | Folder | What's in it |
 | --- | --- |
-| [src/](src) | Rust: the `lunar` and `solar` commands, settings, export |
-| [gui/](gui) | Lunar's window, in qt quick and C++ |
-| [capture/](capture) | Solar: the frozen screen, the drawing tools, recording |
-| [recorder/](recorder) | Rust: gets frames from the compositor to the video encoder |
+| [src/](src) | rust: the `lunar` and `solar` commands, settings, export |
+| [gui/](gui) | lunar's window, in qt quick and C++ |
+| [capture/](capture) | solar: the frozen screen, the drawing tools, recording |
+| [recorder/](recorder) | rust: gets frames from the compositor to the video encoder |
 | [text/](text) | Text recognition, and how the model was trained |
 | [docs/](docs) | Guides, and [what was tested on which desktop](docs/desktop-matrix.md) |
 

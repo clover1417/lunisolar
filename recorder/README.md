@@ -1,4 +1,4 @@
-# Solar recording worker
+# solar recording worker
 
 `solar-record` is solar's rust recording process. The CLI passes in the user's choices, the qt controls use its local socket, and the worker writes the final file. It prints each saved path on its own line.
 
@@ -13,7 +13,7 @@ cargo test --locked --manifest-path recorder/Cargo.toml
 ## Sources
 
 - `list --json --devices-only` lists screens, windows, microphones, cameras and applications playing audio. Omit `--devices-only` to also open each candidate encoder and test a frame. Window geometry is nullable on wayland.
-- `--screen NAME`, `--window ID` and `--region 'X,Y WxH'` capture the desktop. A region may also specify its screen. Wayland supports compositor capture and the desktop's ScreenCast portal. `--portal` requests the chooser explicitly. X11 uses the X server. A portal can require a selection even if the caller already supplied a name.
+- `--screen NAME`, `--window ID` and `--region 'X,Y WxH'` capture the desktop. A region may also specify its screen. wayland supports compositor capture and the desktop's ScreenCast portal. `--portal` requests the chooser explicitly. X11 uses the X server. A portal can require a selection even if the caller already supplied a name.
 - `--mic-only default` records voice alone. `--audio-only` combines the selected `--sound` and `--mic` sources without opening a display. The default audio file is M4A, or MKA for Matroska.
 - `--camera-only /dev/video0 --mic default` records a camera with a microphone. This path runs without a desktop capture session. With `--viewfinder`, a private PPM preview is atomically published to `$XDG_RUNTIME_DIR/solar-view.ppm` at up to 10 Hz, with the longer side at most 640 pixels. The worker removes it when capture ends.
 - System audio is selected with `--sound system`, individual apps with repeated `--sound app:NAME`, and silence with `--sound off`. `--tracks separate` includes a mix followed by one track per source when there are multiple sources.
