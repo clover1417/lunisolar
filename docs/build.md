@@ -2,13 +2,13 @@
 
 ## What you need
 
-- Rust 1.89 with Cargo, a C++20 compiler, CMake 3.22, Ninja, GNU Make and pkg-config. Lunar without the recorder builds with Rust 1.88.
+- Rust 1.89 with cargo, a C++20 compiler, cmake 3.22, ninja, GNU make and pkg-config. Lunar without the recorder builds with rust 1.88.
 - Python 3.9 for `make install` and `make uninstall`. They remember which files they put on your computer and only remove those.
-- Qt 6.4 or newer: Quick, Quick Controls, Quick Dialogs, QtQml Models, Layouts, Shapes, SVG, Widgets, OpenGL, Network, Concurrent, D-Bus, Shader Tools and Test. The platform, Fusion, SVG and image format plugins are needed at runtime too. The file picker uses Qt.labs.folderlistmodel (`qml6-module-qt-labs-folderlistmodel` on Ubuntu 24.04).
-- libmpv for the window, mpv for the terminal, FFmpeg with ffprobe for exports and details. yt-dlp for website links.
-- Wayland client headers and wayland-scanner for Wayland. XCB, xcb-keysyms and xcb-xfixes for X11. Solar looks for LayerShellQt when it starts and uses it to place its windows on Wayland. You don't need it to build. `wl-copy` helps the Wayland clipboard.
-- Tesseract 5 and Leptonica for text in pictures. ZBar for QR codes. Poppler for PDFs.
-- For recording: PipeWire, PulseAudio, FFmpeg, DRM and Vulkan development files, libclang and the Wayland and X11 headers. The microphone preview uses parec.
+- Qt 6.4 or newer: Quick, Quick Controls, Quick Dialogs, QtQml Models, Layouts, Shapes, SVG, Widgets, OpenGL, Network, Concurrent, D-Bus, Shader Tools and Test. The platform, Fusion, SVG and image format plugins are needed at runtime too. The file picker uses Qt.labs.folderlistmodel (`qml6-module-qt-labs-folderlistmodel` on ubuntu 24.04).
+- libmpv for the window, mpv for the terminal, ffmpeg with ffprobe for exports and details. yt-dlp for website links.
+- Wayland client headers and wayland-scanner for wayland. XCB, xcb-keysyms and xcb-xfixes for X11. Solar looks for LayerShellQt when it starts and uses it to place its windows on wayland. You don't need it to build. `wl-copy` helps the wayland clipboard.
+- Tesseract 5 and leptonica for text in pictures. ZBar for QR codes. Poppler for PDFs.
+- For recording: pipewire, pulseaudio, ffmpeg, DRM and vulkan development files, libclang and the wayland and X11 headers. The microphone preview uses parec.
 
 The [CI setup](../tests/desktops/ci.sh) has the package names for each distribution.
 
@@ -30,7 +30,7 @@ Installing leaves your file associations and shortcuts alone. KWin only lets a p
 
 ## Packages
 
-The [packages](../README.md#install) come in eight parts, so you can leave out what you don't use.
+The [packages](../README.md#install) come in eight parts, so just leave out what you don't use.
 
 | Package | What it adds | Needs |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ The [packages](../README.md#install) come in eight parts, so you can leave out w
 
 With apt, dnf and zypper, `lunar-media` and `solar` bring the rest unless you tell them not to. Arch installs only what you name, so name the last part you want. `lunar-playback` brings the window and the command with it.
 
-FFmpeg, Tesseract and a few codec libraries change too often to share between distros. The packages carry their own copies in a private folder where no other program sees them. [Which ones, and which versions](../packaging/libraries.toml)
+FFmpeg, tesseract and a few codec libraries change too often to share between distros. The packages carry their own copies in a private folder where no other program sees them. [Which ones, and which versions](../packaging/libraries.toml)
 
 ## One app or both
 
@@ -59,9 +59,9 @@ Each app works alone. With both, they use each other's parts:
 
 | You do this | One app alone | Both |
 | --- | --- | --- |
-| Ctrl+Print | Draw on the frozen screen | The picture opens in Lunar's editor |
+| Ctrl+Print | Draw on the frozen screen | The picture opens in lunar's editor |
 | Click a saved screenshot or recording | Your default app opens it | Lunar opens it |
-| Capture from Lunar's window | Not available | Solar's frozen screen |
+| Capture from lunar's window | Not available | Solar's frozen screen |
 | `lunar shot`, `solar play film.mkv` | Tells you which app to install | Works |
 | `config`, `modules` | That app's settings | The settings of both |
 
@@ -90,8 +90,8 @@ Installing a smaller build on top of a full one doesn't remove the files from th
 
 | App | File |
 | --- | --- |
-| Lunar | `~/.config/lunar/lunar.toml` |
-| Solar | `~/.config/solar/solar.toml` |
+| lunar | `~/.config/lunar/lunar.toml` |
+| solar | `~/.config/solar/solar.toml` |
 
 ```sh
 solar config list                          # every setting of the installed apps
@@ -106,13 +106,13 @@ solar config check
 
 `lunar config` does the same for the same settings. `set` finds the file the setting belongs to, refuses a value that doesn't fit, and leaves your comments and symbolic links alone.
 
-A setting for Solar may also sit in Lunar's file, and the other way around. The app's own file wins. If the other app's file has a mistake, you get a warning and it is skipped.
+A setting for solar may also sit in lunar's file, and the other way around. The app's own file wins. A mistake in the other one gets you a warning and it's skipped.
 
-Everything has a default, so the files can be empty or missing. `solar config init` writes one that explains every option, like [this one for Solar](../assets/solar.toml) and [this one for Lunar](../assets/lunar.toml). `LUNAR_CONFIG` and `SOLAR_CONFIG` point to another file, and `LUNAR_SOLAR_CONFIG` gives both apps the same one. Turning a module on or off keeps your comments and other settings.
+Everything has a default, so the files can be empty or missing. `solar config init` writes one that explains every option, like [this one for solar](../assets/solar.toml) and [this one for lunar](../assets/lunar.toml). `LUNAR_CONFIG` and `SOLAR_CONFIG` point to another file, and `LUNAR_SOLAR_CONFIG` gives both apps the same one. Turning a module on or off keeps your comments and other settings.
 
 The Print service follows its files. After a change it checks them, waits until no screenshot is in progress and starts over with the new values. If the check fails, it keeps the old values and shows what is wrong.
 
-`make install` also puts completions for Bash, Zsh and Fish in place, so Tab finishes commands and options.
+`make install` also puts completions for bash, zsh and fish in place, so Tab finishes commands and options.
 
 ## Your own scripts
 
@@ -128,10 +128,10 @@ The recorder has its own, on a private screen that never touches yours:
 python3 -B capture/tests/record.py --bin build/bin
 ```
 
-That test needs Xvfb, xdotool, PySide6 and FFmpeg with libx264. It checks pixels, pause and resume, replay, interrupted files, overwrite protection and the visible Stop button beside a full-height region.
+That test needs xvfb, xdotool, pyside6 and ffmpeg with libx264. It checks pixels, pause and resume, replay, interrupted files, overwrite protection and the visible Stop button beside a full-height region.
 
-`make test` needs Python 3, FFmpeg with FFV1, DejaVu Sans and libcairo. [How the tests stay isolated](testing.md) · [Desktops](desktop-matrix.md) · [openSUSE](opensuse.md) · [Hyprland](hyprland.md)
+`make test` needs python 3, ffmpeg with FFV1, DejaVu Sans and libcairo. [How the tests stay isolated](testing.md) · [Desktops](desktop-matrix.md) · [opensuse](opensuse.md) · [hyprland](hyprland.md)
 
-## Sharing the text model with Glim
+## Sharing the text model with glim
 
-One model is installed under `share/lunar-text/models`. Glim still loads its own English model. It needs that model's word list to tell a real word from a misread one, and the shared model has none. With only the shared model, three of Glim's test suites failed.
+One model is installed under `share/lunar-text/models`. Glim still loads its own English model. It needs that model's word list to tell a real word from a misread one, and the shared model has none. With only the shared model, three of glim's test suites failed.

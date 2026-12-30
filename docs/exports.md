@@ -20,7 +20,7 @@ so a boundary between frames can change the result by a fraction of a frame.
 requires a specific frame rate. `--copy` skips re-encoding, cuts at available
 keyframes and cannot apply filters, reversal or a speed change.
 
-For a large local reversal, Lunar estimates the decoded size and partitions the
+For a large local reversal, lunar estimates the decoded size and partitions the
 selection into lossless temporary files beside the destination. The current
 512 MiB estimate per piece guides partitioning. Actual memory use also depends
 on the decoder, pixel format and encoder. Allow disk space for both the pieces
@@ -28,8 +28,8 @@ and the final encode. Ctrl+C cancels the job and removes its temporary files.
 
 ## Regression checks
 
-With the Rust export module built, run the silent suite from the repository
-root. It needs Python 3, FFmpeg with FFV1 and ffprobe.
+With the rust export module built, run the silent suite from the repository
+root. It needs python 3, ffmpeg with FFV1 and ffprobe.
 
 ```sh
 python3 tests/exports.py --bin build/bin --report build/exports.json
@@ -71,29 +71,29 @@ It also decodes each muxed frame index. Two ranges exercise late seeks:
   current 512 MiB limit they meet at 1.050 seconds in the source.
 
 All media fixtures live in a temporary directory. The JSON report lists
-the executable hash, FFmpeg version and individual results.
+the executable hash, ffmpeg version and individual results.
 
 ### Local results, December 25, 2026
 
-All 36 cases passed on each of six x86-64 Linux userspaces using the Rust
+All 36 cases passed on each of six x86-64 linux userspaces using the rust
 executable with SHA-256 prefix `714e6a0f4801`. The [desktop matrix](desktop-matrix.md)
-records the build. The FFmpeg versions were 5.1.9 on Debian 12, 6.1.1 on
-Ubuntu 24.04, 7.1.6 on Debian 13, 8.0.1 on Ubuntu 26.04, 8.1.4 on Fedora
-44 and 9.1 on CachyOS with Arch packages. Each run checked 10,397 output
+records the build. The ffmpeg versions were 5.1.9 on debian 12, 6.1.1 on
+Ubuntu 24.04, 7.1.6 on debian 13, 8.0.1 on ubuntu 26.04, 8.1.4 on fedora
+44 and 9.1 on cachyos with arch packages. Each run checked 10,397 output
 frame indices, 70 HLG frame pairs and 611,520 PCM samples. The largest
 measured video-only presentation time error was 0.5 ms.
 
 The previous executable `74c8d03d8a9c` passed the original 32 cases in all
-six userspaces. It failed both new muxed checks on Debian 12 and CachyOS
+six userspaces. It failed both new muxed checks on debian 12 and cachyos
 despite returning the expected sample counts. A separate control decoded
-the original muxed fixture with FFmpeg starting at one second. The first
-sample matched source index 47,992 on Debian and 47,984 on CachyOS,
-instead of 48,000. For local PCM with coarse timestamp units, Lunar now
+the original muxed fixture with ffmpeg starting at one second. The first
+sample matched source index 47,992 on debian and 47,984 on cachyos,
+instead of 48,000. For local PCM with coarse timestamp units, lunar now
 counts samples from their origin separately from video seeking. The
 revised executable matched the selected samples in both tests.
 
 Earlier builds `ef1f7beb0c40` and `97d1327ccb97` passed the original 31
-cases. On Arch, the added HLG test caught a regression in `97d1327ccb97`:
+cases. On arch, the added HLG test caught a regression in `97d1327ccb97`:
 the reversed output retained its 10-bit pixel format and limited range but
 lost the color space, transfer and primaries tags.
 

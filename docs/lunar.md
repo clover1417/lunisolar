@@ -30,13 +30,13 @@ lunar open -- ./file-named-like-a-command
 | `Ctrl+Shift+,` | Modules and extensions |
 | `Escape` | Leave the current tool, panel or fullscreen |
 
-With Solar installed, choose **Record** on the opening screen or under **More actions** while viewing a file. Choose **Record setup** to pick a source or **Record now** to skip the countdown and use the previous selection. Voice recorder and Camera open their own windows.
+With solar installed, choose **Record** on the opening screen or under **More actions** while viewing a file. Choose **Record setup** to pick a source or **Record now** to skip the countdown and use the previous selection. Voice recorder and Camera open their own windows.
 
-Viewer changes take effect when you return to Lunar. Playback defaults apply to the next session.
+Viewer changes take effect when you return to lunar. Playback defaults apply to the next session.
 
 `lunar compare before.png after.png` puts two pictures under one divider you can drag.
 
-Click **Search** to send the edited picture or current video frame to Google Lens in your browser. Searching a video pauses it on that frame.
+Click **Search** to send the edited picture or current video frame to google lens in your browser. Searching a video pauses it on that frame.
 
 ## Drawing
 
@@ -94,15 +94,15 @@ Click the playback rate to change speed. Hover over the speaker to adjust volume
 
 **One frame:** the camera button opens the current frame in the picture editor.
 
-**Audio:** files up to an hour without cover art get a waveform you can drag along. It appears when FFmpeg has finished reading the file.
+**Audio:** files up to an hour without cover art get a waveform you can drag along. It appears when ffmpeg has finished reading the file.
 
-FFmpeg can only cut a copied stream at a keyframe. When you need the exact frame, crop, fade or change volume, Lunar encodes the clip again. Long reversed exports need free disk space next to the output while they run. [Every export option](exports.md)
+FFmpeg can only cut a copied stream at a keyframe. When you need the exact frame, crop, fade or change volume, lunar encodes the clip again. Long reversed exports need free disk space next to the output while they run. [Every export option](exports.md)
 
 ## Terminal
 
 `lunar tui ~/Pictures`
 
-In Kitty the folder opens as thumbnails when the window is at least 56 columns by 13 lines. You need `kitten` and FFmpeg installed for that.
+In kitty the folder opens as thumbnails when the window is at least 56 columns by 13 lines. You need `kitten` and ffmpeg installed for that.
 
 | Key | In a folder | While playing |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ In Kitty the folder opens as thumbnails when the window is at least 56 columns b
 
 You can drag the timeline with the mouse. On a still picture, `+` and `-` zoom, `0` resets and `r` rotates.
 
-Lunar picks Kitty graphics, Sixel or colored blocks for your terminal. Set `LUNAR_TERM_DRIVER` to `kitty`, `sixel` or `tct` if it picks wrong. If the graphics output crashes, Lunar tries again in true color and puts your terminal back as it was.
+Lunar picks kitty graphics, sixel or colored blocks for your terminal. Set `LUNAR_TERM_DRIVER` to `kitty`, `sixel` or `tct` if it picks wrong. If the graphics output crashes, lunar tries again in true color and puts your terminal back as it was.
 
 ## Commands
 
@@ -156,6 +156,6 @@ One model reads Latin, Greek and Cyrillic, Vietnamese included. PDFs with real t
 
 ## When a file won't open
 
-Formats depend on the codecs and Qt plugins your distribution ships. Fedora's `noopenh264` package, for example, is a placeholder that can't decode H.264. Replace it with the real `openh264`, or `libopenh264-8` on openSUSE, and those files play.
+Formats depend on the codecs and qt plugins your distribution ships. Fedora's `noopenh264` package, for example, is a placeholder that can't decode H.264. Replace it with the real `openh264`, or `libopenh264-8` on opensuse, and those files play.
 
 Encrypted files, live streams that can't seek and videos with keyframes far apart limit seeking and reverse playback.
