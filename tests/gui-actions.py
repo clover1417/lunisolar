@@ -543,7 +543,12 @@ def main():
         sessions, _ = screen("openbox")
         try:
             workflow = Workflow(binary, output)
-            workflow.run()
+            try:
+                workflow.run()
+            except Exception:
+                with contextlib.suppress(Exception):
+                    workflow.picture("failed")
+                raise
         finally:
             for session in sessions:
                 session.terminate()
