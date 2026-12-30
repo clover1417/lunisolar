@@ -50,6 +50,7 @@ Item {
     }
     Sheet {
         id: sizeBox
+        focus: true
         title: "Resize image"
         action: "Resize"
         readonly property int fullWidth: win.asset.width || 1
@@ -163,10 +164,11 @@ Item {
                 text: sizeBox.pixels > 100000000 ? "At most 100 megapixels" : sizeBox.fullWidth + " × " + sizeBox.fullHeight + "  →  " + (sizeW.text || 0) + " × " + (sizeH.text || 0)
             }
         }
-        onOpened: {
+        // Ready before the opening animation, so quick typing is not lost.
+        onAboutToShow: {
             scaleTo(100);
             percent.follow();
-            sizeW.forceActiveFocus();
+            sizeW.focus = true;
             sizeW.selectAll();
         }
         onAccepted: win.resizeTo(Number(sizeW.text), Number(sizeH.text))

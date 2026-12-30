@@ -59,9 +59,7 @@ Sheet {
         filename.text = target.substring(i + 1);
         format.currentIndex = Math.max(0, formats.indexOf(filename.text.split(".").pop().toLowerCase()));
         error = "";
-    }
-    onOpened: {
-        filename.forceActiveFocus();
+        filename.focus = true;
         filename.selectAll();
     }
     FolderDialog {
