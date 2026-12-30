@@ -43,15 +43,15 @@ It follows that **Solar** takes the screenshots and **Lunar** opens them.
 
 I was tired of Gwenview and Satty.
 
-A screenshot should be the easiest thing a computer does. You press the key that has Print written on it, and you get a picture. What I had was one program for drawing on the picture and another program for looking at it afterwards, both of them slow, and between the two of them they still missed half of what I wanted from that one key. You know the feeling. You press it, you wait, and by the time a window shows up, the thing you wanted to show somebody has gone home. The menu closed. The video moved on to a frame where everybody has their eyes shut. So you go back, you open the menu again, you press the key a little faster this time, as if that was the problem.
+I had one program for drawing on a screenshot and another one for looking at it afterwards. Both were slow, and between them they still missed half of what I wanted from one key. The waiting was the worst part. I'd press Print, wait for a window to show up, and by then the menu I wanted to show somebody had closed, or the video had moved on to the next scene. So I'd go back, open the menu again and press the key a little faster, as if that was the problem.
 
-So I wrote my own. And because I apparently learn nothing, it's also two programs.
+So I wrote my own, and it also ended up as two programs, which I realise doesn't help my argument.
 
-In my defense, these two know each other. Solar captures whatever is in front of you: the screen, a window, your camera, your voice. Lunar opens what you already have, plays it and lets you change it. They draw with the same pens, they open each other when it makes sense, and you can still live with only one of them. They're both for Linux, and only for Linux, because doing this properly on every Linux desktop turned out to be plenty.
+The difference is that these two know about each other. Solar captures the screen, a window, your camera or your voice. Lunar opens what you already have, plays it and lets you edit it. They share the same drawing tools and open each other when it makes sense, and you can install only one of them if that's all you need. Both are for Linux only. Getting this right on every Linux desktop was plenty of work already.
 
 ## Install
 
-It works on x86_64 and ARM64. You add [sweethome](https://github.com/clover1417/sweethome) first, and you only do it once. It's the house all my apps live in, and after that your package manager keeps them updated with everything else.
+There are packages for x86_64 and ARM64. They come from [sweethome](https://github.com/clover1417/sweethome), where I publish all my apps. Add it once, and updates arrive with the rest of your system:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/clover1417/sweethome/main/setup.sh | sudo bash
@@ -64,17 +64,17 @@ curl -fsSL https://raw.githubusercontent.com/clover1417/sweethome/main/setup.sh 
 | openSUSE Tumbleweed | `sudo zypper install lunar-media solar` |
 | Arch, CachyOS | `sudo pacman -Syu lunar-playback solar-record lunar-text lunar-ocr-data` |
 
-Nothing you already have gets touched. Your shortcuts and your default apps stay the way they were, so the Print key won't change hands until you say so. When you're ready, copy the lines for [Hyprland, Sway, i3, Plasma or GNOME](capture/examples/README.md).
+Installing doesn't change your shortcuts or your default apps, so the Print key keeps doing what it did before. To give it to Solar, copy the lines for [Hyprland, Sway, i3, Plasma or GNOME](capture/examples/README.md).
 
-You may be wondering why the package is called `lunar-media`. It turns out Debian already has a [`lunar`](https://packages.debian.org/stable/lunar). It converts dates to the Chinese calendar, which is a lunisolar calendar, and it tells you which animal your year belongs to. I couldn't have made that up. It was there first and it knows things mine never will, so mine took the longer name. The command is still `lunar`, which means Debian can only keep one of the two installed, and you'll have to choose between your pictures and your animal.
+The package is called `lunar-media` because Debian already has a [`lunar`](https://packages.debian.org/stable/lunar). That one converts dates to the Chinese calendar, which happens to be a lunisolar calendar, so I can't really complain. The command is still `lunar`, and because of that Debian can only keep one of the two installed.
 
-Want just one of my two? Leave the other name out. Add it later and they'll find each other. On Arch every part has a name of its own, so [pick from the list](docs/build.md#packages).
+If you want only one of them, leave the other name out. You can add it later. On Arch every part is a separate package, so [pick from the list](docs/build.md#packages).
 
-If your distro isn't in the table, or it's a computer where you can't install anything, the [latest release](https://github.com/clover1417/lunisolar/releases/latest) has a `.tar.gz`. Unpack it and run `./lunar` or `./solar`. It borrows the Qt 6 and mpv your system already has.
+For any other distro, the [latest release](https://github.com/clover1417/lunisolar/releases/latest) has a `.tar.gz`. Unpack it and run `./lunar` or `./solar`. It uses the Qt 6 and mpv from your system, so those have to be installed.
 
 ## One key
 
-This is the part I wanted from the start, and all of it lives on one key:
+This is the part I wanted from the start:
 
 | Press | What happens |
 | --- | --- |
@@ -83,23 +83,23 @@ This is the part I wanted from the start, and all of it lives on one key:
 | **Ctrl+Print** | Drag a region, let go, and it is already open in the editor |
 | **Shift+Print** | Only the window you are using |
 
-Click the notification to open the picture. If you'd rather have that click do something else, you choose [what it does](docs/solar.md#settings).
+Click the notification to open the picture, or [change what that click does](docs/solar.md#settings).
 
-The freeze is the part people don't expect to care about, and then they do. Everything stops the moment you hold the key. The menu stays open. The video stays on the frame you wanted, with everybody's eyes open. Nothing is running away from you anymore, so you can take your time, get it wrong, and drag the corner again. The edges of your selection snap to nearby windows, and when you want the one pixel right next to the edge, hold **Alt** and they leave you alone.
+The freeze is what fixed the waiting for me. Everything stops the moment you hold the key, so the menu stays open and the video stays on the frame you wanted. You can take your time and drag the corners again if you got them wrong. The edges snap to nearby windows, and holding **Alt** turns that off when you need one exact pixel.
 
-**Copy**, **Search** and **Extract text** wait in the top corner of the same screen. If there's a QR code with a link inside your region, a button for that link shows up, so you don't have to photograph your own monitor with your phone. And when all you want is a color, `solar color` picks one from anywhere on the screen and copies the hex.
+**Copy**, **Search** and **Extract text** are in the top corner of the same screen. If there's a QR code with a link in your region, you also get a button that opens the link. And if all you want is a color, `solar color` picks one from anywhere on the screen and copies the hex.
 
 ## Recording
 
 ![Screen, Window and Region beside the recording preview](docs/images/record.webp)
 
-Press **Super+Shift+R**, choose a screen, a window or a region, and press the same thing again to stop. If you already know what you want, **Super+Alt+R** starts right away with whatever you chose last time. And if you're already looking at a frozen screen, switch to **Record** there and the region you drew comes along with you.
+Press **Super+Shift+R**, choose a screen, a window or a region, and press the same keys again to stop. **Super+Alt+R** skips the choosing and starts with whatever you used last time. If the screen is already frozen, switch to **Record** there and it keeps the region you drew.
 
-Before it starts you pick the sound and the microphone. To put yourself in the corner, turn on **Camera** and click its name to choose how big you are and where you sit. Then press **Record** and get a countdown, or press **Record now** or **Ctrl+Enter** if countdowns make you nervous. The timer can be dragged out of the way. Double-click it, or hold **Print**, and you get Pause, microphone and Stop. One thing to know: a recording of the full screen can include the outline, the timer and your desktop notifications, so maybe warn your friends. [All the recording controls](docs/solar.md#recording)
+Before it starts you pick the sound and the microphone. To show your camera in a corner, turn on **Camera** and click its name to change the size and position. **Record** starts after a countdown, **Record now** or **Ctrl+Enter** starts right away. You can drag the timer out of the way. Double-click it, or hold **Print**, for Pause, microphone and Stop. A recording of the full screen can include the outline, the timer and your notifications, so turn those off first if somebody else is going to see it. [All the recording controls](docs/solar.md#recording)
 
-There's also **Solar Voice Recorder** (`solar voice`) for when you want to tell yourself something, and **Solar Camera** (`solar camera`) for when you want to look at yourself while doing it.
+There's also **Solar Voice Recorder** (`solar voice`) for sound only, and **Solar Camera** (`solar camera`) for recording your webcam without the screen.
 
-And then there's the recording you didn't make, because nobody presses record before the funny thing happens. Leave replay running, and when it does happen, save the last half minute after the fact:
+Nobody presses record before the funny thing happens. For that there's replay. Leave it running, and save the last half minute after the fact:
 
 ```sh
 solar record --replay 30
@@ -112,23 +112,23 @@ Click the desktop notification to open what you saved. **More**, or `solar recor
 
 ![Play a video, take a frame from it, draw an arrow, move it onto the moon, then erase only the middle of a pen stroke in Lunar](docs/images/lunar.webp)
 
-`lunar ~/Pictures` opens a folder. Pictures, video and audio all go in the same window, so you never have to remember which program is the one for which file, and Escape always takes you one step back. Always. I was strict about that one.
+`lunar ~/Pictures` opens a folder. Pictures, video and audio all open in the same window, and Escape always takes you one step back. I was strict about that one.
 
-Ink stays ink. Most tools let you draw an arrow and then press it into the picture like a flower in a book, and if it points at the wrong person, that's your life now. Here you can come back to any line you drew, move it, scale it, or rub out only the piece that crossed somebody's face, and whatever was under it is still there.
+In most tools an arrow becomes part of the picture as soon as you've drawn it, and if it points at the wrong thing you start over. Here every line stays separate. You can come back to it, move it, scale it, or erase only the piece that crossed somebody's face, and the picture under it is still there.
 
 ![Changing the size and color of a label on a photo in Lunar](docs/images/editor.webp)
 
-A word about hiding things, because it matters: blur and pixelate can sometimes be read through. They look like a secret, and to the right person with some patience they aren't one. For a password, use **Black out**.
+Be careful with blur and pixelate. Somebody with enough patience can sometimes read what's under them. For a password, use **Black out**.
 
-For a video, drag the two ends of the timeline and export. The camera button takes the frame you're looking at and turns it into a picture you can edit. Every export is a new file, and your original is left alone, no matter how confident you were feeling.
+For a video, drag the two ends of the timeline and export. The camera button takes the frame you're looking at and turns it into a picture you can edit. Every export is a new file, and the original stays as it was.
 
 ## In a terminal
 
 ![A video paused in Kitty with a timeline, seek buttons, speed and volume under it](docs/images/terminal.webp)
 
-Did anybody need to watch videos inside a terminal? No. Does it have thumbnails, a timeline you can drag, speed and volume? Yes, of course it does. `lunar tui ~/Videos` is the same idea as the window, without leaving Kitty. `Space` pauses and `?` shows the rest. Other terminals get Sixel or colored blocks, which has a certain charm if you squint.
+Nobody asked for a video player inside a terminal, and I made one anyway. It has thumbnails, a timeline you can drag, speed and volume. Run `lunar tui ~/Videos` in Kitty. `Space` pauses and `?` shows the other keys. Terminals without Kitty graphics get Sixel or colored blocks, which look a lot rougher.
 
-And for the scripts, or for people who think a mouse is a sign of weakness, everything has a flag:
+For scripts, there are plain commands:
 
 ```sh
 lunar play film.mkv --start 1:20 --speed 1.25 --volume 65
@@ -137,29 +137,27 @@ lunar export film.mkv clip.mp4 --start 12.5 --end 18
 lunar ocr receipt.jpg
 ```
 
-## Better together
+## With both installed
 
-With both installed they start finishing each other's sentences. Ctrl+Print opens the picture straight in Lunar, Lunar grows **Capture area** and **Record** buttons, and it stops mattering which of the two commands you type, because either one reaches both apps.
+Ctrl+Print opens the picture straight in Lunar, Lunar gets **Capture area** and **Record** buttons, and either command, `lunar` or `solar`, reaches both apps.
 
-## What leaves your computer
+## Privacy
 
-By itself, nothing. Text recognition runs right here, with one model that reads Vietnamese, English, Greek and Cyrillic in the same picture and doesn't stop to ask you which is which.
+Nothing leaves your computer by itself. Text recognition runs locally, with one model that reads Vietnamese, English, Greek and Cyrillic in the same picture.
 
-Two buttons do go outside, and only when you press them. **Search** sends the edited region, picture or current video frame to Google Lens in your browser, and it does that as soon as you click, so look at what's in the picture first. **Translate** opens Google Translate with the text it read. If you don't want either of them, you can [turn them off or put your own script there](docs/extensions.md).
+Two buttons do send something, and only when you press them. **Search** sends the edited region, picture or current video frame to Google Lens in your browser, and it does that as soon as you click, so look at what's in the picture first. **Translate** opens Google Translate with the text it read. If you don't want either of them, you can [turn them off or put your own script there](docs/extensions.md).
 
-## What they can't do yet
-
-Every philosophy has its limits, and here are ours:
+## Known limits
 
 - Solar has no scenes and no live streaming.
-- GNOME on Wayland wants [permission first](docs/portal.md), and it may keep its own copy of the full screenshot.
+- GNOME on Wayland asks for [permission first](docs/portal.md), and it may keep its own copy of the full screenshot.
 - Some desktops only report that a key was pressed and never that you let go. Solar can't tell a tap from a hold on those, so holding needs [its own shortcut](capture/examples/README.md#kde-plasma-and-gnome) there.
 - Chinese, Japanese, Korean and Arabic need the [larger text model](text/README.md#mixed-script-images).
-- Playing a long video backward can stutter when its keyframes are far apart. Time was only ever meant to go one way.
+- Playing a long video backward can stutter when its keyframes are far apart.
 
 ## Settings
 
-Press **Ctrl+,** or run `lunar preferences` or `solar preferences`. You can search the settings of every installed app from there, and nothing changes until you choose **Save**. If you've been clicking around and no longer remember what you did, that's what **Cancel** is for.
+Press **Ctrl+,** or run `lunar preferences` or `solar preferences`. The search covers the settings of both apps, and nothing changes until you choose **Save**.
 
 It all works from the command line too:
 
@@ -169,7 +167,7 @@ solar config set record.microphone default
 lunar config set record.fps 120              # Solar's setting, from Lunar's command
 ```
 
-Each app keeps its own file, so removing one never touches the settings of the other. You can write the files by hand if that's how you like it. Solar notices the change and checks the file before using it, so a typo at midnight can't take your Print key away. [All about settings](docs/build.md#settings)
+Each app keeps its own file, so removing one doesn't touch the settings of the other. You can also edit the files by hand. Solar checks a changed file before using it, so a typo won't break your Print key. [All about settings](docs/build.md#settings)
 
 ## Build it yourself
 
@@ -182,7 +180,7 @@ make install
 
 That puts `lunar` and `solar` in `~/.local/bin`. If you only want one, `make install APPS=solar` or `APPS=lunar` does just that.
 
-And if you'd like to change something and send it back, [CONTRIBUTING.md](CONTRIBUTING.md) walks you through it. This is where everything lives:
+If you want to change something and send it back, start with [CONTRIBUTING.md](CONTRIBUTING.md). The folders:
 
 | Folder | What's in it |
 | --- | --- |
@@ -193,7 +191,7 @@ And if you'd like to change something and send it back, [CONTRIBUTING.md](CONTRI
 | [text/](text) | Text recognition, and how the model was trained |
 | [docs/](docs) | Guides, and [what was tested on which desktop](docs/desktop-matrix.md) |
 
-None of this starts from zero. It stands on [mpv](https://mpv.io), [FFmpeg](https://ffmpeg.org), [Tesseract](https://github.com/tesseract-ocr/tesseract) and [wl-screenrec](https://github.com/rosalyntg/wl-screenrec), which `recorder/` grew from. The moon has no light of its own either.
+Most of the hard work underneath is [mpv](https://mpv.io), [FFmpeg](https://ffmpeg.org), [Tesseract](https://github.com/tesseract-ocr/tesseract) and [wl-screenrec](https://github.com/rosalyntg/wl-screenrec), which `recorder/` started from.
 
 ## License
 
