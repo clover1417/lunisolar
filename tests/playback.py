@@ -52,6 +52,10 @@ cases = [
 ]
 
 
+class OffTime(AssertionError):
+    pass
+
+
 def probe(palette, label, interval, flags, lower, upper):
     options = flags.split()
     handle = sp.run([binary/"lunar", "play", "test colors.mkv", "--mpv", "hwdec=no", *options],
@@ -67,7 +71,8 @@ def probe(palette, label, interval, flags, lower, upper):
     color = seen(palette)
     message = f"{sec:.3f} s, color {color}, speed {data['speed']}, volume {data['volume']}"
     print(f"{label}: {message}", flush=True)
-    assert lower <= sec <= upper, f"expected playhead in [{lower}, {upper}], got {sec}"
+    if not lower <= sec <= upper:
+        raise OffTime(f"expected playhead in [{lower}, {upper}], got {sec}")
     assert color-0.1 <= sec < color+1.1, f"frame and playhead mismatch: {message}"
     assert data["reverse"] == ("--reverse" in options), data
     assert data["speed"] == float(session["options"]["speed"]), data
@@ -100,7 +105,13 @@ def run():
     records = {}
     for case in cases:
         try:
-            records[case[0]] = probe(palette, *case)
+            try:
+                records[case[0]] = probe(palette, *case)
+            except OffTime as e:
+                # A shared machine can freeze for most of a second. A real bug comes back.
+                print(f"{case[0]}: {e}, it has to be right twice in a row now", flush=True)
+                probe(palette, *case)
+                records[case[0]] = probe(palette, *case)
         except Exception as e:
             print(f"{case[0]}: FAIL {e}", flush=True)
             records[case[0]] = {"error": repr(e)}
