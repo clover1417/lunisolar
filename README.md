@@ -53,18 +53,17 @@ At least these two know about each other, though. Solar captures stuff and lunar
 
 I haven't published the packages yet, so for the moment it's [make and make install](#build-it-yourself).
 
-Once they're out, they'll be in [sweethome](https://github.com/clover1417/sweethome), which is where I put all my apps, for both x86_64 and ARM64. You add it once, and after that the updates arrive with the rest of your system:
+Once they're out, they'll be in [sweethome](https://github.com/clover1417/sweethome), which is where I put all my apps, for both x86_64 and ARM64. One line adds it and installs both apps, and after that the updates arrive with the rest of your system. On debian 12, ubuntu 24.04, mint 22 or anything newer, and on fedora and opensuse tumbleweed, it's this one:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/clover1417/sweethome/main/setup.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/clover1417/sweethome/main/setup.sh | sudo bash -s lunar-media solar
 ```
 
-| System | Install |
-| --- | --- |
-| debian 12, ubuntu 24.04, mint 22 or newer | `sudo apt install lunar-media solar` |
-| fedora | `sudo dnf install lunar-media solar` |
-| opensuse tumbleweed | `sudo zypper install lunar-media solar` |
-| arch, cachyos | `sudo pacman -Syu lunar-playback solar-record lunar-text lunar-ocr-data` |
+Arch and cachyos only install what you name, so there it gets a bit longer:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/clover1417/sweethome/main/setup.sh | sudo bash -s lunar-playback solar-record lunar-text lunar-ocr-data
+```
 
 Installing doesn't touch your shortcuts or default apps, so the Print key keeps doing whatever it did before. If you want to give it to solar, copy the lines for [hyprland, sway, i3, plasma or gnome](capture/examples/README.md).
 
