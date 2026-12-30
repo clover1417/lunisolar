@@ -57,7 +57,7 @@ One rust program answers to both names and decides what to start. Lunar and sola
 
 ## How a release is made
 
-A version tag starts [the release workflow](.github/workflows/release.yml). It builds once per processor on debian 12. That's the oldest system we support, and what runs there also runs on the newer ones. Then every package is installed, used and removed on each distro before a draft release appears. From there it goes [through sweethome](https://github.com/clover1417/sweethome/blob/main/RELEASING.md) to people's package managers.
+A version tag starts [the release workflow](.github/workflows/release.yml), unless the commit under it says `[skip ci]`, because github then skips the tag as well. It builds once per processor on debian 12. That's the oldest system we support, and what runs there also runs on the newer ones. Then every package is installed, used and removed on each distro before a draft release appears. From there it goes [through sweethome](https://github.com/clover1417/sweethome/blob/main/RELEASING.md) to people's package managers.
 
 The packages carry [a few libraries of their own](packaging/libraries.toml), pinned by version and checksum. Distros don't update those copies, which means that when one of them gets a security fix, we have to ship it. [A daily check](.github/workflows/security.yml) fails when that happens. You can run it yourself:
 
