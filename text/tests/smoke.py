@@ -3,6 +3,7 @@ import argparse
 import ctypes as ct
 import json
 import math
+import os
 from pathlib import Path
 import statistics
 import subprocess
@@ -79,13 +80,30 @@ def fixture(file, lines, size=32, dark=False, pdf=None, font="DejaVu Sans", tran
     return width, height
 
 
-def extract(*argv, data=None, error=False):
-    proc = subprocess.run([args.binary, *argv], input=data, capture_output=True, timeout=20)
+def extract(*argv, data=None, error=False, env=None):
+    proc = subprocess.run([args.binary, *argv], input=data, capture_output=True, timeout=20, env=env)
     if error:
         assert proc.returncode > 0 and proc.stderr, (argv, proc)
         return
     assert proc.returncode == 0, (argv, proc.stderr.decode(errors="replace"))
     return json.loads(proc.stdout) if "--json" in argv else proc.stdout.decode()
+
+
+def packaged_reader(tmp, img, usual):
+    """A package manager puts llama-mtmd-cli on the command path, next to nothing of ours."""
+    programs, models = tmp / "programs", tmp / "home/lunar-text/models/glm-ocr"
+    programs.mkdir()
+    models.mkdir(parents=True)
+    program = programs / "llama-mtmd-cli"
+    program.write_text("#!/bin/sh\necho 日本語 from the command path\n", encoding="utf-8")
+    program.chmod(0o755)
+    env = os.environ | {"XDG_DATA_HOME": str(tmp / "home")}
+    found = env | {"PATH": f"{programs}:{env['PATH']}"}
+    assert extract(img, env=found).strip() == usual, "used the reader without its models"
+    for name in ("GLM-OCR-Q8_0.gguf", "mmproj-GLM-OCR-Q8_0.gguf"):
+        (models / name).touch()
+    assert extract(img, env=found).strip() == "日本語 from the command path"
+    assert extract(img, env=env | {"PATH": "/nowhere"}).strip() == usual
 
 
 def smoke(tmp):
@@ -110,6 +128,7 @@ def smoke(tmp):
     assert [" ".join(word["text"] for word in words[i]) for i in range(2)] == lines
     assert words[0][0]["y"] < 80 <= words[1][0]["y"]
     assert len(page["words"]) == 7
+    packaged_reader(tmp, img, expected)
     for word in page["words"]:
         assert 0 <= word["confidence"] <= 100
         assert 0 < word["width"] <= size[0] - word["x"]
@@ -165,8 +184,8 @@ def smoke(tmp):
     ]:
         extract(*invalid, error=True)
     extract("-", data=b"not an encoded image", error=True)
-    print("OK: Latin/Greek/Cyrillic OCR, live selection, stdin, region, native text, PDF text and scans, SRT, WebVTT,"
-          " embedded captions, video frame, invalid inputs")
+    print("OK: Latin/Greek/Cyrillic OCR, live selection, packaged reader, stdin, region, native text,"
+          " PDF text and scans, SRT, WebVTT, embedded captions, video frame, invalid inputs")
 
 
 def edit_distance(s, t):
@@ -270,6 +289,7 @@ if __name__ == "__main__":
     parser.add_argument("--runs", type=int, default=20)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="lunar text ") as root:
+        os.environ["XDG_DATA_HOME"] = str(Path(root) / "data")
         if args.benchmark:
             benchmark(Path(root))
         else:

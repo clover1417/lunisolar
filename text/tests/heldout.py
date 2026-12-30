@@ -1,6 +1,7 @@
 """Evaluate one OCR model across seven groups and ten Latin-only renderings."""
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -158,6 +159,7 @@ if __name__ == "__main__":
     parser.add_argument("--model", type=Path)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="lunar-eval-") as tmp:
+        os.environ["XDG_DATA_HOME"] = tmp
         image = Path(tmp) / "page.png"
         output = {
             "multiscript": evaluate(args.binary, args.model, image, MULTISCRIPT, LABELS),

@@ -249,6 +249,19 @@ unsafe extern "C" {
     fn memfd_create(name: *const c_char, flags: u32) -> c_int;
 }
 
+/// Our own copy first, then the one a package manager put on the command path.
+pub(crate) fn mixed_script_program() -> Option<PathBuf> {
+    let own = std::env::current_exe()
+        .ok()?
+        .parent()?
+        .join("../lib/lunar-text/ocr");
+    let path = std::env::var_os("PATH").unwrap_or_default();
+    std::iter::once(own)
+        .chain(std::env::split_paths(&path).filter(|dir| dir.is_absolute()))
+        .map(|dir| dir.join("llama-mtmd-cli"))
+        .find(|program| program.is_file())
+}
+
 fn glm(model: &Path, image: &Image, width: i32, height: i32) -> Result<Page> {
     use std::os::fd::AsRawFd;
     let projector = model.with_file_name(format!(
@@ -279,16 +292,7 @@ fn glm(model: &Path, image: &Image, width: i32, height: i32) -> Result<Page> {
         unsafe { pixWrite(name.as_ptr(), image.0, 3) } == 0,
         "cannot encode OCR input"
     );
-    let local = std::env::current_exe()?
-        .parent()
-        .context("missing helper directory")?
-        .join("../lib/lunar-text/ocr/llama-mtmd-cli");
-    let program = if local.is_file() {
-        local
-    } else {
-        PathBuf::from("llama-mtmd-cli")
-    };
-    let result = Command::new(program)
+    let result = Command::new(mixed_script_program().context("GLM-OCR needs llama-mtmd-cli")?)
         .arg("-m")
         .arg(model)
         .arg("--mmproj")

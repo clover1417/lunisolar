@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Reading japanese, chinese and korean text from pictures now works with the reader your package manager installs. On arch that's `llama-cpp`. [How to set it up](text/README.md#mixed-script-images)
+
 ## 0.1.0
 
 **Solar**
