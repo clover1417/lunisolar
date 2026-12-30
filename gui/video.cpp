@@ -22,6 +22,7 @@ class Engine : public QObject {
     QString path;
     bool defaultScaler = true;
     bool defaultQuality = true;
+    bool defaultDecoder = true;
     static constexpr std::array qualityFields{"current-tracks/video/demux-w",
                                                "current-tracks/video/demux-h",
                                                "current-tracks/video/demux-fps"};
@@ -53,6 +54,7 @@ class Engine : public QObject {
             return false;
         defaultScaler = !opts.contains("scale");
         defaultQuality = defaultScaler;
+        defaultDecoder = opts.value("hwdec", "auto-safe") == "auto-safe";
         for (const auto* key : {"profile", "cscale", "dscale", "dither", "correct-downscaling",
                                 "linear-downscaling", "sigmoid-upscaling", "hdr-compute-peak"})
             defaultQuality = defaultQuality && !opts.contains(key);
@@ -149,6 +151,10 @@ class Engine : public QObject {
     void begin(bool softwareGl) {
         if (softwareGl && defaultScaler)
             mpv_set_property_string(mp, "scale", "bilinear");
+        // Without a graphics card FFmpeg may still pick Mesa's software Vulkan driver, and an FFV1
+        // movie then stays black for seconds while its shaders compile.
+        if (softwareGl && defaultDecoder)
+            mpv_set_property_string(mp, "hwdec", "no");
         if (!loading) {
             loading = true;
             send({"loadfile", path});

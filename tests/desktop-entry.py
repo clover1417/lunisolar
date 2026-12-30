@@ -106,12 +106,20 @@ def run(prefix, workspace, out):
             info = command("xprop", "-id", wid, "WM_CLASS", "_NET_WM_ICON")
             if '", "Lunar"' not in info or "_NET_WM_ICON(CARDINAL)" not in info:
                 raise RuntimeError(f"Missing window class or icon: {info[:125]}")
-            time.sleep(0.6)
             path = out / (label + ".png")
-            capture(binary, path)
-            if name and not visible(path):
-                raise RuntimeError("Missing fixture colors in " + label)
-            print(label, x("getwindowname", wid), flush=True)
+            opened = time.monotonic()
+            if not name:
+                time.sleep(0.6)
+            while True:
+                path.unlink(missing_ok=True)
+                shown = time.monotonic() - opened
+                capture(binary, path)
+                if not name or visible(path):
+                    break
+                if shown > 3:
+                    raise RuntimeError("Missing fixture colors in " + label)
+                time.sleep(0.05)
+            print(f"{label} {x('getwindowname', wid)}, {shown:.2f} s after its window", flush=True)
 
         gio("launch", desktop)
         read_pixels("", "launcher")
