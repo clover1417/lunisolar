@@ -61,7 +61,7 @@ DEB = {
     "lunar-text": ["libgif7", "libtiff6", "libwebp7", "libwebpmux3", "libopenjp2-7", "zlib1g",
                    "libpng16-16t64 | libpng16-16", "poppler-utils", "ffmpeg"],
 }
-RPM_QT = ["(qt6-qtwayland or qt6-wayland-integration)", "libQt6Svg.so.6()(64bit)", "libzbar.so.0()(64bit)"]
+RPM_QT = ["(qt6-qtwayland or qt6-wayland)", "libQt6Svg.so.6()(64bit)", "libzbar.so.0()(64bit)"]
 RPM = {
     "lunar-media": ["mpv", "/usr/bin/ffmpeg", "/usr/bin/ffprobe"],
     "lunar-gui": RPM_QT + ["(qt6-qtdeclarative or qt6-declarative-imports)", "(qt6-qtimageformats or qt6-imageformats)"],
