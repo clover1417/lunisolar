@@ -1,18 +1,9 @@
 # Security
 
-Lunar opens files from strangers and Solar sees your whole screen. If either one can be tricked, please tell me privately first: open the **Security** tab of this repository and choose **Report a vulnerability**. Only you and I can see it.
+Please use **Report a vulnerability** in the **Security** tab. It stays private until there's a fix.
 
-Say what happened, how to make it happen again, and the output of `lunar --version` or `solar --version`. If a file causes it, attach the file, unless it's private.
+Lunar opens files that come from other people, so a picture, video, subtitle or document that makes it run something, or write outside the folder you chose, is serious. Solar can see the screen, the camera and the microphone. It should never capture without being asked, keep recording after you stop it, or let another user on the computer read your captures. Nothing should leave the computer without a click on **Search** or **Translate**.
 
-## What I want to hear about right away
+Send the steps and the output of `lunar --version` or `solar --version`. Attach the file if one causes it and it isn't private.
 
-- A picture, video, subtitle or document makes Lunar run something or write outside the place you chose.
-- Solar captures the screen, camera or microphone when nobody asked, or keeps recording after you stopped it.
-- A screenshot, recording or recognized text leaves the computer without a click on **Search** or **Translate**.
-- Another user on the same computer can read your captures or control Solar.
-
-A file that simply won't open is a normal [issue](https://github.com/clover1417/lunisolar/issues).
-
-## Which version gets fixed
-
-The newest one. The packages carry their own copy of a few media libraries, so a hole in one of those is mine to fix too. A fix goes out as a new release, and your package manager brings it to you. I'll credit you in the release notes unless you'd rather not.
+The packages include their own copies of a few media libraries, so security fixes for those come from here too. They go into the newest version only. A file that won't open is a normal [issue](https://github.com/clover1417/lunisolar/issues).

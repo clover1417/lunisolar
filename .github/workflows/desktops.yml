@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check the full source on native hardware
+      - name: Test the source
         if: ${{ !inputs.packages }}
         env:
           IMAGE: ${{ matrix.distro.image }}
@@ -70,7 +70,7 @@ jobs:
         with:
           name: previous
           path: previous
-      - name: Install, upgrade, test desktops, remove and run portable
+      - name: Test the packages
         if: inputs.packages
         env:
           IMAGE: ${{ matrix.distro.image }}
@@ -83,10 +83,10 @@ jobs:
             -v "$RUNNER_TEMP/source:/source:ro" -v "$PWD/assets:/assets:ro" \
             -v "$PWD/previous:/previous:ro" -v "$RUNNER_TEMP/screens:/results" \
             "$IMAGE" bash /source/tests/desktops/packages.sh "$GITHUB_REF_NAME"
-      - name: Take the results back from the container's root user
+      - name: Fix file owner
         if: always()
         run: sudo chown -R "$USER" "$RUNNER_TEMP/screens"
-      - name: Keep screenshots, logs and timings
+      - name: Upload results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -140,7 +140,7 @@ jobs:
           sudo apt -y install lunar-media solar
           mkdir -p build
           ln -s /usr/bin build/bin
-      - name: Capture the Xfce desktop and view the PNG
+      - name: Xfce screenshot
         run: bash tests/desktops/vm.sh
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

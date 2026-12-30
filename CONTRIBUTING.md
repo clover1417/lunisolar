@@ -1,6 +1,6 @@
 # Contributing to Lunar and Solar
 
-Linux only, on purpose. Both apps lean on Wayland, X11, PipeWire and the desktop portals, and doing those well on every distro is already a full job.
+Both apps are for Linux only. They depend on Wayland, X11, PipeWire and the desktop portals.
 
 ## Get it running
 
@@ -31,9 +31,9 @@ make format-check lint
 
 A pull request builds and tests everything again on Debian, Ubuntu, Fedora, openSUSE and Arch, on x86_64 and ARM64. You don't need those systems yourself.
 
-Changed how something looks? Put a before and an after picture in the pull request. If it shows up in Lunar's demo in the README, run `make demo` and it records the whole thing again by itself, on a display of its own, into `build/demo/lunar.webp`. You don't have to act it out by hand. Changed recording? Say which graphics card you used, because a virtual machine doesn't have one.
+Changed how something looks? Put a before and an after picture in the pull request. If it shows up in Lunar's demo in the README, run `make demo` and it records the whole thing again by itself, on a display of its own, into `build/demo/lunar.webp`. Changed recording? Say which graphics card you used, because a virtual machine doesn't have one.
 
-## Where things live
+## Folders
 
 | Folder | What's in it |
 | --- | --- |
@@ -47,19 +47,19 @@ Changed how something looks? Put a before and an after picture in the pull reque
 
 One Rust program answers to both names and decides what to start. Lunar and Solar draw with the same document and drawing code, so a fix to an arrow in one fixes it in both.
 
-## Promises to keep
+## Things that have to stay true
 
 1. **Each app works alone.** Someone with only Solar must never see an error about Lunar. `make test` installs each one alone and both together.
 2. **The original stays as it was.** Every export is a new file.
 3. **Nothing leaves the computer until someone clicks.** Search and Translate are the only parts that send anything out.
-4. **A typo never takes the Print key away.** Bad settings are reported and the last good ones keep working.
-5. **Ink stays ink.** A stroke can still be moved, scaled or partly rubbed out after it is drawn.
+4. **Bad settings don't break the Print key.** They're reported, and the last good ones keep working.
+5. **Drawings stay editable.** A stroke can still be moved, scaled or partly erased after it's drawn.
 
 ## How a release is made
 
 A version tag starts [the release workflow](.github/workflows/release.yml). It builds once per processor on Debian 12, the oldest system we support, so the result also runs on the newer ones. Then every package is installed, used and removed on each distro before a draft release appears. From there it goes [through sweethome](https://github.com/clover1417/sweethome/blob/main/RELEASING.md) to people's package managers.
 
-The packages carry [a few libraries of their own](packaging/libraries.toml), pinned by version and checksum. When one of them gets a security fix, nobody's distro will bring it. We have to. [A daily check](.github/workflows/security.yml) fails when that happens. You can run it yourself:
+The packages carry [a few libraries of their own](packaging/libraries.toml), pinned by version and checksum. Distros don't update those copies, so when one of them gets a security fix we have to ship it. [A daily check](.github/workflows/security.yml) fails when that happens. You can run it yourself:
 
 ```sh
 python3 tools/security.py
