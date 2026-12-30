@@ -1,5 +1,6 @@
 """Additional synthetic screen labels, separate from the training text."""
 import argparse
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -71,4 +72,5 @@ if __name__ == "__main__":
     parser.add_argument("binary", type=Path)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="lunar-screens-") as tmp:
+        os.environ["XDG_DATA_HOME"] = tmp
         evaluate(args.binary, Path(tmp) / "screen.png")

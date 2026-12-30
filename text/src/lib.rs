@@ -118,13 +118,13 @@ fn default_model(needs_positions: bool) -> Result<PathBuf> {
     }
     if let Some(prefix) = env::current_exe()?.parent().and_then(Path::parent) {
         bases.push(prefix.join("share"));
-        if !needs_positions && prefix.join("lib/lunar-text/ocr/llama-mtmd-cli").is_file() {
-            for base in &bases {
-                let dir = base.join("lunar-text/models/glm-ocr");
-                let model = dir.join("GLM-OCR-Q8_0.gguf");
-                if model.is_file() && dir.join("mmproj-GLM-OCR-Q8_0.gguf").is_file() {
-                    return Ok(model);
-                }
+    }
+    if !needs_positions && recognizer::mixed_script_program().is_some() {
+        for base in &bases {
+            let dir = base.join("lunar-text/models/glm-ocr");
+            let model = dir.join("GLM-OCR-Q8_0.gguf");
+            if model.is_file() && dir.join("mmproj-GLM-OCR-Q8_0.gguf").is_file() {
+                return Ok(model);
             }
         }
     }

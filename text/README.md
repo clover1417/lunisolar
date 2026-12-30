@@ -71,7 +71,7 @@ Image streams and decoded frame data have a 128 MiB input limit. Image headers m
 
 ## Mixed-script images
 
-For a page mixing Japanese, Chinese, Korean, Arabic and Latin text, the optional [GLM-OCR GGUF](https://huggingface.co/ggml-org/GLM-OCR-GGUF) adapter uses one language model and its matching vision projector. Put `GLM-OCR-Q8_0.gguf` and `mmproj-GLM-OCR-Q8_0.gguf` together in `$XDG_DATA_HOME/lunar-text/models/glm-ocr/` (default `~/.local/share/lunar-text/models/glm-ocr/`). Install [llama-mtmd-cli](https://github.com/ggml-org/llama.cpp/releases/tag/b13718) and its libraries under `$PREFIX/lib/lunar-text/ocr/` or on the command search path.
+For a page mixing Japanese, Chinese, Korean, Arabic and Latin text, the optional [GLM-OCR GGUF](https://huggingface.co/ggml-org/GLM-OCR-GGUF) adapter uses one language model and its matching vision projector. Put `GLM-OCR-Q8_0.gguf` and `mmproj-GLM-OCR-Q8_0.gguf` together in `$XDG_DATA_HOME/lunar-text/models/glm-ocr/` (default `~/.local/share/lunar-text/models/glm-ocr/`). Install [llama-mtmd-cli](https://github.com/ggml-org/llama.cpp/releases/tag/b13718) and its libraries under `$PREFIX/lib/lunar-text/ocr/` or on the command search path. On arch that's `sudo pacman -S llama-cpp`, plus `ggml-vulkan` to run it on the GPU.
 
 ```sh
 model="${XDG_DATA_HOME:-$HOME/.local/share}/lunar-text/models/glm-ocr/GLM-OCR-Q8_0.gguf"
@@ -96,7 +96,7 @@ Model resolution order:
 
 1. Explicit `--model` or `Reader::with_model`.
 2. `LUNAR_OCR_MODEL` pointing to a trusted `.traineddata` or GLM-OCR `.gguf` file.
-3. When the private `lib/lunar-text/ocr/llama-mtmd-cli` runtime and the complete GLM-OCR Q8 pair are installed, both apps use that shared model automatically. Only a text extraction request loads it. This path returns transcription without word positions.
+3. When `llama-mtmd-cli` and the complete GLM-OCR Q8 pair are installed, both apps use that shared model automatically. The copy in `lib/lunar-text/ocr/` goes first, then the one on the command path. Only a text extraction request loads it. This path returns transcription without word positions.
 4. `$XDG_DATA_HOME/lunar-text/models/lunar.traineddata` (default `~/.local/share`).
 5. `../share/lunar-text/models/lunar.traineddata` relative to the executable's directory.
 6. The same relative data path under each absolute entry in `XDG_DATA_DIRS`, normally `/usr/local/share:/usr/share`.
