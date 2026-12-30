@@ -1,6 +1,6 @@
-# Contributing to Lunar and Solar
+# Contributing to lunar and solar
 
-Both apps are for Linux only. They depend on Wayland, X11, PipeWire and the desktop portals.
+Both apps are for linux only. They depend on wayland, X11, pipewire and the desktop portals.
 
 ## Get it running
 
@@ -12,7 +12,7 @@ build/bin/lunar ~/Pictures
 build/bin/solar shot --output /tmp/first.png
 ```
 
-Everything runs from `build/bin`, so your installed copy is never touched. Keep the `build` folder in one piece, because the programs find their libraries beside them.
+Everything runs from `build/bin`, so your installed copy is never touched. Just don't move single files out of `build`, because the programs look for their libraries beside them.
 
 Only working on one part? Leave the rest out and it builds much faster:
 
@@ -27,11 +27,11 @@ make test
 make format-check lint
 ```
 
-`make test` makes its own pictures and videos and keeps its own settings, so it never reads yours. If you changed something people can see, run the private screen tests too. They open a display of their own and leave your desktop alone. [Every test and what it proves](docs/testing.md)
+`make test` makes its own pictures and videos and never reads your settings. If you changed something people can see, run the private screen tests too. They open a display of their own and leave your desktop alone. [Every test and what it proves](docs/testing.md)
 
-A pull request builds and tests everything again on Debian, Ubuntu, Fedora, openSUSE and Arch, on x86_64 and ARM64. You don't need those systems yourself.
+A pull request builds and tests everything again on debian, ubuntu, fedora, opensuse and arch, on x86_64 and ARM64. You don't need those systems yourself.
 
-Changed how something looks? Put a before and an after picture in the pull request. If it shows up in Lunar's demo in the README, run `make demo` and it records the whole thing again by itself, on a display of its own, into `build/demo/lunar.webp`. Changed recording? Say which graphics card you used, because a virtual machine doesn't have one.
+Changed how something looks? Put a before and an after picture in the pull request. If it shows up in lunar's demo in the README, run `make demo` and it records the whole thing again by itself, on a display of its own, into `build/demo/lunar.webp`. Changed recording? Say which graphics card you used, because a virtual machine doesn't have one.
 
 ## Folders
 
@@ -45,11 +45,11 @@ Changed how something looks? Put a before and an after picture in the pull reque
 | [assets/](assets) | Icons, desktop entries and example settings |
 | [tests/](tests) | Tests that use the finished programs the way a person would |
 
-One Rust program answers to both names and decides what to start. Lunar and Solar draw with the same document and drawing code, so a fix to an arrow in one fixes it in both.
+One rust program answers to both names and decides what to start. Lunar and solar share their drawing code, so when you fix an arrow in one it's fixed in both.
 
 ## Things that have to stay true
 
-1. **Each app works alone.** Someone with only Solar must never see an error about Lunar. `make test` installs each one alone and both together.
+1. **Each app works alone.** Someone with only solar must never see an error about lunar. `make test` installs each one alone and both together.
 2. **The original stays as it was.** Every export is a new file.
 3. **Nothing leaves the computer until someone clicks.** Search and Translate are the only parts that send anything out.
 4. **Bad settings don't break the Print key.** They're reported, and the last good ones keep working.
@@ -57,9 +57,9 @@ One Rust program answers to both names and decides what to start. Lunar and Sola
 
 ## How a release is made
 
-A version tag starts [the release workflow](.github/workflows/release.yml). It builds once per processor on Debian 12, the oldest system we support, so the result also runs on the newer ones. Then every package is installed, used and removed on each distro before a draft release appears. From there it goes [through sweethome](https://github.com/clover1417/sweethome/blob/main/RELEASING.md) to people's package managers.
+A version tag starts [the release workflow](.github/workflows/release.yml). It builds once per processor on debian 12. That's the oldest system we support, and what runs there also runs on the newer ones. Then every package is installed, used and removed on each distro before a draft release appears. From there it goes [through sweethome](https://github.com/clover1417/sweethome/blob/main/RELEASING.md) to people's package managers.
 
-The packages carry [a few libraries of their own](packaging/libraries.toml), pinned by version and checksum. Distros don't update those copies, so when one of them gets a security fix we have to ship it. [A daily check](.github/workflows/security.yml) fails when that happens. You can run it yourself:
+The packages carry [a few libraries of their own](packaging/libraries.toml), pinned by version and checksum. Distros don't update those copies, which means that when one of them gets a security fix, we have to ship it. [A daily check](.github/workflows/security.yml) fails when that happens. You can run it yourself:
 
 ```sh
 python3 tools/security.py
@@ -67,4 +67,4 @@ python3 tools/security.py
 
 ## Desktops differ
 
-Something that works on Hyprland can fail on Plasma or GNOME. The [desktop matrix](docs/desktop-matrix.md) shows what was tried and where. If yours isn't there, a report that it works is as useful as a bug.
+Something that works on hyprland can fail on plasma or gnome. The [desktop matrix](docs/desktop-matrix.md) shows what was tried and where. If yours isn't there, a report that it works is as useful as a bug.

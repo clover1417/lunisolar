@@ -1,6 +1,6 @@
 # Lunar text
 
-The Rust helper reads text offline. Native text, timed captions and searchable PDF pages skip OCR. A `Reader` opens a single local LSTM on its first image and reuses it on subsequent pages. There is no language-selection step, network request or background service.
+The rust helper reads text offline. Native text, timed captions and searchable PDF pages skip OCR. A `Reader` opens a single local LSTM on its first image and reuses it on subsequent pages. There is no language-selection step, network request or background service.
 
 ## Build and verify
 
@@ -13,20 +13,20 @@ make benchmark
 make install PREFIX="$HOME/.local"
 ```
 
-Build requirements: Rust 1.88 or newer, Cargo, a native linker, pkg-config, Tesseract 5 and Leptonica development files. The helper links their C APIs directly. Runtime OCR requires neither the `tesseract` executable nor a system language pack. The bundled model is included in the build; ordinary launches never fetch it.
+Build requirements: rust 1.88 or newer, cargo, a native linker, pkg-config, tesseract 5 and leptonica development files. The helper links their C APIs directly. Runtime OCR requires neither the `tesseract` executable nor a system language pack. The bundled model is included in the build; ordinary launches never fetch it.
 
 | Input | Extraction |
 | --- | --- |
-| PNG, JPEG, TIFF, WebP and other images supported by the installed Leptonica | Native image decoding and OCR of the first image or a selected rectangle |
+| PNG, JPEG, TIFF, WebP and other images supported by the installed leptonica | Native image decoding and OCR of the first image or a selected rectangle |
 | PDF | Poppler `pdftotext -tsv`; `pdftoppm` and OCR for pages with no text words. When available, `pdfimages -list` avoids enlarging full-page scans. |
 | TXT, MD, CSV, TSV, LOG, SRT and WebVTT | Rust parser, UTF-8 or UTF-16 with a byte order mark |
 | ASS, SSA | FFmpeg subtitle decoder |
 | MP4, MKV, WebM and other listed video containers | First subtitle stream when convertible to text, otherwise OCR of the first frame; `--at` and `--region` force frame extraction |
 | HEIC, HEIF, AVIF, JXL, ICO | FFmpeg first image when the installed build has a decoder |
 
-FFmpeg and Poppler run as local subprocesses only for their inputs. The test suite uses Python 3, libcairo.so.2, DejaVu Sans, Poppler and FFmpeg with FFV1 support. It creates synthetic image, video, subtitle and PDF fixtures in a temporary directory. The image checks include a two-line Latin, Cyrillic and Greek fixture in 32 px DejaVu Sans. `make benchmark` measures character edit distance (including whitespace), exact lines, and fresh-process median and p95 latency over 20 runs per image size. It uses the launcher's OpenMP default of one thread unless overridden. These results describe rendered samples only. Photos, handwriting and other fonts can behave differently.
+FFmpeg and poppler run as local subprocesses only for their inputs. The test suite uses python 3, libcairo.so.2, DejaVu Sans, poppler and ffmpeg with FFV1 support. It creates synthetic image, video, subtitle and PDF fixtures in a temporary directory. The image checks include a two-line Latin, Cyrillic and Greek fixture in 32 px DejaVu Sans. `make benchmark` measures character edit distance (including whitespace), exact lines, and fresh-process median and p95 latency over 20 runs per image size. It uses the launcher's OpenMP default of one thread unless overridden. These results describe rendered samples only. Photos, handwriting and other fonts can behave differently.
 
-The three-script and earlier desktop Latin models were measured in 60 fresh processes each per image size on the same Intel Core i7-12700H core, with one OpenMP thread, Tesseract 5.5.6 and Leptonica 1.87.0. Model order alternated after a warm-up pair. Times include startup and text output. One other core was running low-priority training during this comparison.
+The three-script and earlier desktop Latin models were measured in 60 fresh processes each per image size on the same intel Core i7-12700H core, with one OpenMP thread, tesseract 5.5.6 and leptonica 1.87.0. Model order alternated after a warm-up pair. Times include startup and text output. One other core was running low-priority training during this comparison.
 
 | Synthetic image | Three-script median / p95 | Desktop Latin median / p95 |
 | --- | ---: | ---: |
@@ -50,7 +50,7 @@ For comparison, the earlier 20-run benchmark on the original Latin model measure
 | 624 x 240, four lines | 119.7 ms | 171.7 ms |
 | 624 x 816, sixteen lines | 218.1 ms | 241.5 ms |
 
-A separate test on the original Latin model repeatedly passed the same 832 x 192 two-line PNG to one retained Rust `Reader`. The initial call took 89.4 ms. Its next 20 calls took 17.2 ms median and 19.8 ms p95.
+A separate test on the original Latin model repeatedly passed the same 832 x 192 two-line PNG to one retained rust `Reader`. The initial call took 89.4 ms. Its next 20 calls took 17.2 ms median and 19.8 ms p95.
 
 ## Command line
 
@@ -63,9 +63,9 @@ A separate test on the original Latin model repeatedly passed the same 832 x 192
 ../build/bin/lunar-text --model /path/to/custom.traineddata - < selection.png
 ```
 
-Plain output is UTF-8. Diagnostics go to stderr. JSON has `source`, `text`, `pages` and `cues`. A page contains `page` (one-based), `source`, `width`, `height`, `text` and `words`. Each word has `text`, `line`, `x`, `y`, `width`, `height`, and `confidence` (Tesseract's 0 to 100 score or null for native text). Coordinates start at the original image's top left, even for a region. PDF coordinates use points on both OCR and native pages. Cues contain `start_ms`, `end_ms` and `text`. Directly extracted captions preserve inline formatting tags.
+Plain output is UTF-8. Diagnostics go to stderr. JSON has `source`, `text`, `pages` and `cues`. A page contains `page` (one-based), `source`, `width`, `height`, `text` and `words`. Each word has `text`, `line`, `x`, `y`, `width`, `height`, and `confidence` (tesseract's 0 to 100 score or null for native text). Coordinates start at the original image's top left, even for a region. PDF coordinates use points on both OCR and native pages. Cues contain `start_ms`, `end_ms` and `text`. Directly extracted captions preserve inline formatting tags.
 
-Lunar and Solar use `lunar-text --live photo.png` to select text in place. The first JSON line lists the detected rows with their positions and slopes. Each subsequent line identifies a row and its words, in completion order, followed by `{"done":true}`. While reading, send `x,y,width,height` lines on standard input to prioritize a region. Selection uses the local traineddata model for word coordinates. Providers and explicitly selected page-only models still work through the JSON or plain text fallback.
+Lunar and solar use `lunar-text --live photo.png` to select text in place. The first JSON line lists the detected rows with their positions and slopes. Each subsequent line identifies a row and its words, in completion order, followed by `{"done":true}`. While reading, send `x,y,width,height` lines on standard input to prioritize a region. Selection uses the local traineddata model for word coordinates. Providers and explicitly selected page-only models still work through the JSON or plain text fallback.
 
 Image streams and decoded frame data have a 128 MiB input limit. Image headers must describe at most 64 million pixels; selected regions are limited to 32,700 pixels per axis. Text inputs and individual text subprocess outputs are limited to 64 MiB. Video OCR reads a selected frame. PDF fallback operates per page, so a scan with an unrelated text watermark can need a separate image crop.
 
@@ -81,7 +81,7 @@ LUNAR_OCR_MODEL="$model" lunar open image.png
 
 This is an alternative to the fast default model. It takes seconds on a laptop CPU and returns page text without word coordinates. A single mixed-script test here recovered Japanese, Chinese and Korean but made mistakes in Greek, Cyrillic and Devanagari. The helper passes the requested region through a private memory file to the local runtime. It never uploads the pixels. There is no language picker or parallel recognition pass.
 
-## One model shared with Glim
+## One model shared with glim
 
 Package the three files in `models/` together under `$PREFIX/share/lunar-text/models/`. The `install-data` and `install-bin` targets allow separate packages:
 
@@ -101,9 +101,9 @@ Model resolution order:
 5. `../share/lunar-text/models/lunar.traineddata` relative to the executable's directory.
 6. The same relative data path under each absolute entry in `XDG_DATA_DIRS`, normally `/usr/local/share:/usr/share`.
 
-Glim's current C++ build uses its own English `eng.traineddata`. Its four static page tests also passed with Lunar's bundled model. The separate checks for desktop labels, held shortcuts and changing text failed with that substitution. To use the common data package, Glim would pass the resolved model directory and filename stem `lunar` to `TessBaseAPI::Init` in `OEM_LSTM_ONLY` mode. The staged tests leave the Glim checkout unchanged.
+Glim's current C++ build uses its own English `eng.traineddata`. Its four static page tests also passed with lunar's bundled model. The separate checks for desktop labels, held shortcuts and changing text failed with that substitution. To use the common data package, glim would pass the resolved model directory and filename stem `lunar` to `TessBaseAPI::Init` in `OEM_LSTM_ONLY` mode. The staged tests leave the glim checkout unchanged.
 
-A Rust integration can depend on this library and retain one reader on a worker:
+A rust integration can depend on this library and retain one reader on a worker:
 
 ```rust
 use lunar_text::Reader;
@@ -113,11 +113,11 @@ fn extract_selection(reader: &mut Reader, png: &[u8]) -> anyhow::Result<String> 
 }
 ```
 
-Create the reader with `Reader::default()` once on that worker. Both the helper and library use the same model lookup. The existing Glim checkout is independent until it adopts this contract.
+Create the reader with `Reader::default()` once on that worker. Both the helper and library use the same model lookup. The existing glim checkout is independent until it adopts this contract.
 
 ### Glim compatibility measurements
 
-These commands use Glim's existing build and its four browser screenshots, each with 157 word boxes. Run from `text/` with a sibling Glim checkout:
+These commands use glim's existing build and its four browser screenshots, each with 157 word boxes. Run from `text/` with a sibling glim checkout:
 
 ```sh
 OMP_THREAD_LIMIT=1 python3 tests/glim.py ../build/bin/lunar-text ../../glim/tests/pages
@@ -126,9 +126,9 @@ OMP_THREAD_LIMIT=1 LUNAR_OCR_MODEL=../../glim/build/eng.traineddata \
 python3 tests/glim_hover.py ../../glim/build
 ```
 
-**Whole frame:** Lunar processed each 1920 x 1080 screenshot once. A predicted word could match once, with its center inside the original CSS word box scaled to image coordinates. The three-script model matched 613/628 words using lowercased letters and numbers, and 607/628 with exact case and punctuation. The earlier desktop Latin model matched 615/628 normalized and 608/628 literal. The original Latin model matched 601/628 normalized and 594/628 literal. Glim's English model in the same Lunar binary matched 612/628 normalized and 609/628 literal.
+**Whole frame:** Lunar processed each 1920 x 1080 screenshot once. A predicted word could match once, with its center inside the original CSS word box scaled to image coordinates. The three-script model matched 613/628 words using lowercased letters and numbers, and 607/628 with exact case and punctuation. The earlier desktop Latin model matched 615/628 normalized and 608/628 literal. The original Latin model matched 601/628 normalized and 594/628 literal. Glim's English model in the same lunar binary matched 612/628 normalized and 609/628 literal.
 
-**Hover:** The final command stages two temporary copies of Glim's own `glim-page-tests` binary and dictionary, symlinks a different model as `eng.traineddata` for each copy, and runs every page with `--all` and Qt's offscreen platform. It leaves the source checkout and installed data untouched. Each hover uses Glim's own crop and reading logic on a 1536 x 864 rendering. A full row means the text returned for that hover contained the whole row of its source element.
+**Hover:** The final command stages two temporary copies of glim's own `glim-page-tests` binary and dictionary, symlinks a different model as `eng.traineddata` for each copy, and runs every page with `--all` and qt's offscreen platform. It leaves the source checkout and installed data untouched. Each hover uses glim's own crop and reading logic on a 1536 x 864 rendering. A full row means the text returned for that hover contained the whole row of its source element.
 
 | Model | Page | Correct hover words | Full rows | Mixed elements |
 | --- | ---: | ---: | ---: | ---: |
@@ -136,10 +136,10 @@ python3 tests/glim_hover.py ../../glim/build
 | Glim English | 2 | 156 | 156 | 2 |
 | Glim English | 3 | 153 | 156 | 0 |
 | Glim English | 4 | 155 | 155 | 4 |
-| Three-script Lunar | 1 | 157 | 157 | 2 |
-| Three-script Lunar | 2 | 157 | 157 | 0 |
-| Three-script Lunar | 3 | 154 | 157 | 0 |
-| Three-script Lunar | 4 | 155 | 155 | 6 |
+| Three-script lunar | 1 | 157 | 157 | 2 |
+| Three-script lunar | 2 | 157 | 157 | 0 |
+| Three-script lunar | 3 | 154 | 157 | 0 |
+| Three-script lunar | 4 | 155 | 155 | 6 |
 | Desktop Latin | 1 | 157 | 157 | 2 |
 | Desktop Latin | 2 | 157 | 157 | 7 |
 | Desktop Latin | 3 | 154 | 157 | 0 |
@@ -151,13 +151,13 @@ python3 tests/glim_hover.py ../../glim/build
 
 Each page requires at least 153 correct words, at least 150 full rows and at most 6 hovers with adjacent elements. The three-script model passed 4/4 pages (623/628 words, 626/628 full rows, 8 mixed). Glim's English model passed 4/4 (620 words, 623 rows, 8 mixed).
 
-The desktop Latin model passed 3/4 (623 words, 626 rows, 13 mixed). Seven hovers on page 2 returned text from adjacent buttons despite all 157 words and rows being recognized. The original Latin model passed 0/4 (604 words, 474 rows, 9 mixed). The comparison exits with status 1 when either tested model misses a threshold. It is separate from Lunar's own test target.
+The desktop Latin model passed 3/4 (623 words, 626 rows, 13 mixed). Seven hovers on page 2 returned text from adjacent buttons despite all 157 words and rows being recognized. The original Latin model passed 0/4 (604 words, 474 rows, 9 mixed). The comparison exits with status 1 when either tested model misses a threshold. It is separate from lunar's own test target.
 
 ### Glim application checks
 
-The page scores cover reading static browser text. In a separate offscreen test with Glim's existing binaries, replacing only the English data failed `glim-tests` on a folder label below an icon and `glim-hover-tests` on expanding wrapped context while holding the shortcut. On a changing background, the motion test recognized the replacement title directly at quality 77 but retained the previous title in the active card.
+The page scores cover reading static browser text. In a separate offscreen test with glim's existing binaries, replacing only the English data failed `glim-tests` on a folder label below an icon and `glim-hover-tests` on expanding wrapped context while holding the shortcut. On a changing background, the motion test recognized the replacement title directly at quality 77 but retained the previous title in the active card.
 
-Glim also consults Tesseract's word dictionary when joining hyphenated lines and scoring unfamiliar words. The shared LSTM includes no dictionary. Glim's reader can cap a word requiring spelling verification at 77, while its engine uses 78 as the threshold for a reliable update. Glim's own English data passed these checks. Keep the existing English data for Glim until the full integration passes.
+Glim also consults tesseract's word dictionary when joining hyphenated lines and scoring unfamiliar words. The shared LSTM includes no dictionary. Glim's reader can cap a word requiring spelling verification at 77, while its engine uses 78 as the threshold for a reliable update. Glim's own English data passed these checks. Keep the existing English data for glim until the full integration passes.
 
 ## Model scope and training
 

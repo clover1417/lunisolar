@@ -36,9 +36,9 @@ On the frozen screen:
 | `Ctrl+C` | Copy the region without saving a file |
 | `Enter`, `Escape` | Save, cancel |
 
-Click a drawing tool to see its settings. Click again to hide them. Solar and Lunar remember the color and size for each tool. **T** adds a label. After **Extract text**, Enter copies your selection or all recognized text. Escape returns to the screenshot.
+Click a drawing tool to see its settings. Click again to hide them. Solar and lunar remember the color and size for each tool. **T** adds a label. After **Extract text**, Enter copies your selection or all recognized text. Escape returns to the screenshot.
 
-Click **Search** to open Google Lens in your browser. The click sends only the selected region, including your marks. **Translate** opens Google Translate with the text from the region, in your system language. Links in QR codes are read on your computer when ZBar is installed.
+Click **Search** to open google lens in your browser. The click sends only the selected region, including your marks. **Translate** opens google translate with the text from the region, in your system language. Links in QR codes are read on your computer when ZBar is installed.
 
 ## Recording
 
@@ -58,9 +58,9 @@ Drag the timer to move it. Double-click it or hold **Print** to open **Pause**, 
 
 A thin red outline marks a full-screen recording. Clicks pass through it. Pausing freezes the timer and turns the dot and outline amber. Region mode uses corner marks outside the selection.
 
-Solar places the timer and controls outside the selected region when space permits. A full-screen recording can include the outline, timer, controls and desktop notifications. To keep Solar out of the picture from the start, set `record.controls` to `never` and `capture.notification` to `false` before recording. Keep a stop shortcut or tray available.
+Solar places the timer and controls outside the selected region when space permits. A full-screen recording can include the outline, timer, controls and desktop notifications. To keep solar out of the picture from the start, set `record.controls` to `never` and `capture.notification` to `false` before recording. Keep a stop shortcut or tray available.
 
-The **Recording saved** or **Replay saved** notification opens the file by default. Depending on the desktop, it also offers **Edit**, **Folder** and **More**. Use **More** or `solar record last` for playback, trimming in Lunar, copying the file or moving it to Trash.
+The **Recording saved** or **Replay saved** notification opens the file by default. Depending on the desktop, it also offers **Edit**, **Folder** and **More**. Use **More** or `solar record last` for playback, trimming in lunar, copying the file or moving it to Trash.
 
 ### Voice and camera
 
@@ -68,7 +68,7 @@ Open **Solar Voice Recorder** or **Solar Camera** from the application launcher,
 
 ### Quality
 
-By default Solar saves MP4 files in `~/Videos/Solar`. With system audio and a microphone, the first track is the mix and subsequent tracks hold the individual inputs. The [recording worker](../recorder/README.md) supports hardware and software encoders. `--portal` requests the desktop screen-sharing picker. HDR output is unavailable.
+By default solar saves MP4 files in `~/Videos/Solar`. With system audio and a microphone, the first track is the mix and subsequent tracks hold the individual inputs. The [recording worker](../recorder/README.md) supports hardware and software encoders. `--portal` requests the desktop screen-sharing picker. HDR output is unavailable.
 
 ## Instant replay
 
@@ -136,6 +136,6 @@ Changes reach the Print keys within a second. A recording that is already runnin
 
 An option on the command line wins for that one time: `solar record --fps 120 --no-cursor`. The settings live in `~/.config/solar/solar.toml` if you would rather write them yourself. [More about the files](build.md#settings)
 
-## GNOME on Wayland
+## GNOME on wayland
 
 Run `solar --setup` once. GNOME asks for permission and saves a full test picture. Solar prints where it went. GNOME may keep a full-screen copy even when you cancel a region afterwards. [What was tested](portal.md)

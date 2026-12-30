@@ -1,11 +1,11 @@
-# Testing real Linux displays
+# Testing real linux displays
 
 Run from the project root as a regular user. A full run needs the CLI, GUI,
 libmpv plugin and capture module installed together. On every pull request the
 [GitHub Actions workflow](../../.github/workflows/desktops.yml) installs the
 [distribution packages](ci.sh) in disposable containers, then takes a screenshot
-on an Xfce desktop in a virtual machine and opens it in Lunar. On Ubuntu and Debian,
-install `qml6-module-qt-labs-folderlistmodel` for the Qt Quick folder picker.
+on an xfce desktop in a virtual machine and opens it in lunar. On ubuntu and debian,
+install `qml6-module-qt-labs-folderlistmodel` for the qt quick folder picker.
 The corresponding shared library alone does not provide the QML import.
 
 ```sh
@@ -22,7 +22,7 @@ env -u DISPLAY -u WAYLAND_DISPLAY dbus-run-session -- python3 tests/interactions
 ```
 
 Each trial runs a private D-Bus session, home directory and display. X11 targets
-use a cookie-protected Xvfb with TCP disabled. Wayland compositors run headless
+use a cookie-protected xvfb with TCP disabled. Wayland compositors run headless
 or nested. The runner builds a fresh environment without the caller's display,
 session bus, clipboard or desktop shortcuts. For additional isolation, run in
 a disposable container with no host display, input, session or home mounts.
@@ -36,24 +36,24 @@ An empty selection, failed check or timeout exits nonzero.
 | --- | --- |
 | Private X server | `xvfb` (no WM) |
 | X11 window managers and shells | `xfwm4`, `marco`, `cinnamon`, `kwin-x11`, `openbox`, `i3`, `awesome`, `bspwm`, `icewm`, `fluxbox`, `herbstluftwm`, `fvwm3`, `jwm`, `blackbox` |
-| Headless Wayland | `sway`, `labwc`, `cage`, `river-classic`, `weston`, `kwin`, `gnome` |
-| Wayland nested in private Xvfb | `weston-x11` |
-| Nested in virtual KWin | `niri`, `hyprland`, `cosmic` |
+| Headless wayland | `sway`, `labwc`, `cage`, `river-classic`, `weston`, `kwin`, `gnome` |
+| Wayland nested in private xvfb | `weston-x11` |
+| Nested in virtual kwin | `niri`, `hyprland`, `cosmic` |
 
-On Debian 12, use `python3 tests/desktops/run.py --jobs 1 sway cage weston-x11`
-for the Wayland checks. The distribution's Cage requires `xwayland`. Its
+On debian 12, use `python3 tests/desktops/run.py --jobs 1 sway cage weston-x11`
+for the wayland checks. The distribution's cage requires `xwayland`. Its
 Weston 10.0.1 kiosk shell failed to deliver frame callbacks on the headless
-backend, including to Weston's own test clients. The `weston-x11` target runs
+backend, including to weston's own test clients. The `weston-x11` target runs
 Weston on a private virtual X server, then removes the X display from the
-viewer environment. The viewer must report Wayland and render both fixtures.
+viewer environment. The viewer must report wayland and render both fixtures.
 The `weston` target still tests the headless backend directly.
 
 Use `--gpu` to permit hardware rendering when a compositor needs a render node.
-The default forces software rendering. Hyprland uses the Lua configuration
-API. River Classic 0.3 includes a window manager. Newer River requires a
+The default forces software rendering. Hyprland uses the lua configuration
+API. River Classic 0.3 includes a window manager. Newer river requires a
 separate one. KWin native screenshots require the installed
 `share/applications/org.lunarsolar.Solar.Capture.desktop` to reference the tested executable
-at its actual absolute path. The runner keeps KWin's permission checks enabled.
+at its actual absolute path. The runner keeps kwin's permission checks enabled.
 
 ## Reading a run
 
@@ -62,13 +62,13 @@ target and trial. `--bin` selects a different installation's binary directory.
 `--report` selects a fresh output directory name for comparison between runs.
 
 * `display` checks the X server's geometry and the window manager's EWMH
-  registration, or queries the Wayland compositor for a live output.
+  registration, or queries the wayland compositor for a live output.
 * `image` and `video` launch the actual viewer on generated PNG and FFV1 media.
   FFmpeg reads the rendered snapshots. Both reference colors must be visible
-  and Qt must report the expected platform.
+  and qt must report the expected platform.
 * `open` and `capture` start the CLI on an image with spaces in the filename,
   then verify its colors in a screenshot of the private desktop. The runner
-  performs this check on X11, KWin and compositors offering a supported
+  performs this check on X11, kwin and compositors offering a supported
   screencopy protocol. It never accepts a portal prompt. Inspect the checks
   array before counting capture coverage.
 * `image_ready_ms` and `video_ready_ms` come from the viewer's frame signal.
@@ -76,7 +76,7 @@ target and trial. `--bin` selects a different installation's binary directory.
   display setup, fixture generation, validation and process cleanup. Comparing
   these times requires equivalent machines, rendering paths and concurrency.
 
-`--probe` starts displays without Lunar. `--gui-only` skips the CLI and capture.
+`--probe` starts displays without lunar. `--gui-only` skips the CLI and capture.
 `--capture-only` validates a native screenshot where direct capture is available.
 These modes cover fewer checks than the full run. The separate interaction test
 drives a virtual X11 pointer and keyboard. The terminal test runs through a

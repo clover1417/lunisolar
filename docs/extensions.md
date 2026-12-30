@@ -40,13 +40,13 @@ An extension's fixed arguments come first, followed by the invocation arguments 
 | `record` | Receives `solar record` arguments, including status and controls. The recording module can be replaced independently of screenshot capture. |
 | `color` | Invoked by `solar color` with no media argument. |
 
-Provider selection takes place at command dispatch. GUI-native image tools and the in-window player continue to use their native engines. A replacement for a command owns its entire implementation. Selecting a custom OCR provider bypasses the bundled model. For another compatible Tesseract network, use `LUNAR_OCR_MODEL` or `lunar ocr --model` directly.
+Provider selection takes place at command dispatch. GUI-native image tools and the in-window player continue to use their native engines. A replacement for a command owns its entire implementation. Selecting a custom OCR provider bypasses the bundled model. For another compatible tesseract network, use `LUNAR_OCR_MODEL` or `lunar ocr --model` directly.
 
 The built-in tools support `after_capture`, `after_record`, `after_export`, `on_image_open` and `on_media_open`. Each configured hook receives one path or URL, with `LUNAR_EVENT` set to the event name. The graphical viewer launches a separate dispatcher. Within each event, hooks execute in declaration order. The default configuration registers none.
 
 ## Local model layout
 
-The text engine and its model can be packaged separately. The data package owns `share/lunar-text/models/lunar.traineddata`, its notice and license. It can be a shared dependency for Lunar and a Glim build that uses the same network.
+The text engine and its model can be packaged separately. The data package owns `share/lunar-text/models/lunar.traineddata`, its notice and license. It can be a shared dependency for lunar and a glim build that uses the same network.
 
 ```sh
 make -C text install-data PREFIX=/usr DESTDIR="$PWD/build/package-data"

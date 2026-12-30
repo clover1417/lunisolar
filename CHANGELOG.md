@@ -6,7 +6,7 @@
 
 - One Print key: tap it to save the whole screen, hold it to freeze the screen and draw on it.
 - Record a screen, window, region, camera or voice, with pause, a microphone and the camera in a corner.
-- Replay keeps the last half minute, so you can save it afterwards.
+- Replay keeps the last half minute for when you forgot to press record.
 - Copy the text or open the QR code in what you captured.
 
 **Lunar**
@@ -18,6 +18,6 @@
 
 Each app works alone, and with both installed they open each other's files.
 
-There are packages for Debian, Ubuntu, Fedora, openSUSE and Arch, on x86_64 and ARM64, and an archive you can unpack and run anywhere else.
+There are packages for debian, ubuntu, fedora, opensuse and arch, on x86_64 and ARM64. Anywhere else, unpack the archive and run it.
 
 Some desktops need a permission or their own shortcut first. [Which ones were tested](docs/desktop-matrix.md)
