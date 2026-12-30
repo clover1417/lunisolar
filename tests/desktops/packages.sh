@@ -64,7 +64,8 @@ install_version() {
                 if [[ $operation == upgrade ]]; then
                     zypper -n update "${packages[@]}"
                 else
-                    zypper -n install "${apps[@]}"
+                    # Only the container image leaves recommended packages out.
+                    zypper -n install --recommends "${apps[@]}"
                 fi
             fi
             ;;
